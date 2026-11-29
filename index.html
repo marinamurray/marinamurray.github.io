@@ -10,7 +10,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trace — Marina Murray</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -167,6 +167,16 @@
       font-weight: 300;
       line-height: 1.8;
     }
+
+    .hero-knot { display:block; width:100%; max-width:640px; height:auto; margin:0 0 1.25rem; overflow:visible; }
+    .hero-knot path { fill:none; stroke:var(--teal); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1; animation:knotDraw 2.6s ease-out .4s forwards; }
+    .hero-knot path + path { animation-delay:2.8s; animation-duration:.4s; }
+    @keyframes knotDraw { to { stroke-dashoffset:0; } }
+    .hero-steps { font-family:'Caveat',cursive; font-size:1.55rem; color:var(--teal); margin:-1.25rem 0 2rem; line-height:1.3; }
+    .hero-steps b { font-weight:600; }
+    .hero-more { margin-top:1.1rem; font-size:.85rem; color:var(--muted); }
+    .hero-more a { color:var(--teal); }
+    @media (prefers-reduced-motion: reduce) { .hero-knot path { animation:none; stroke-dashoffset:0; } }
 
     .cta-group {
       display: flex;
@@ -497,6 +507,8 @@
     .hero-inner > *:nth-child(2) { animation-delay: 0.25s; }
     .hero-inner > *:nth-child(3) { animation-delay: 0.4s; }
     .hero-inner > *:nth-child(4) { animation-delay: 0.55s; }
+    .hero-inner > *:nth-child(5) { animation-delay: 0.7s; }
+    .hero-inner > *:nth-child(6) { animation-delay: 0.85s; }
 
     /* RESPONSIVE */
     @media (max-width: 768px) {
@@ -538,31 +550,40 @@
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-tag">
-        <span data-lang="en">Business & Marketing Consultancy</span>
-        <span data-lang="ru">Бизнес и маркетинг консалтинг</span>
+        <span data-lang="en">The TRACE method</span>
+        <span data-lang="ru">Авторская методика TRACE</span>
       </div>
+      <svg class="hero-knot" viewBox="0 0 700 200" aria-hidden="true">
+        <path pathLength="1" d="M10 140 C 90 140, 140 120, 200 120 C 260 120, 300 60, 340 60 C 390 60, 400 140, 350 145 C 300 150, 290 80, 345 75 C 400 70, 420 130, 370 130 C 330 130, 340 95, 380 100 C 430 106, 450 70, 520 66 C 590 62, 640 60, 690 58"/>
+        <path pathLength="1" d="M676 48 L690 58 L676 70"/>
+      </svg>
       <h1>
         <span data-lang="en">When your business<br>feels <em>stuck</em>,<br>I help it move.</span>
         <span data-lang="ru">Когда бизнес<br><em>не идёт</em> —<br>я помогаю двигаться.</span>
       </h1>
       <p class="hero-sub">
-        <span data-lang="en">Strategy, marketing and real support for small and family business owners who are ready to grow — but don't know where to start.</span>
-        <span data-lang="ru">Стратегия, маркетинг и настоящая поддержка для владельцев малого и семейного бизнеса, которые готовы расти — но не знают с чего начать.</span>
+        <span data-lang="en">TRACE is my own method of working with small and family businesses. It quickly shows what is really holding your business back, and turns it into a clear way forward.</span>
+        <span data-lang="ru">TRACE — моя авторская методика работы с малым и семейным бизнесом. Она быстро показывает, что на самом деле тормозит бизнес, и превращает это в ясный путь вперёд.</span>
       </p>
+      <p class="hero-steps"><b>T</b>race · <b>R</b>eframe · <b>A</b>ct · <b>C</b>alibrate · <b>E</b>volve</p>
       <div class="cta-group">
-        <a href="mailto:marina@marinamurray.com" class="btn-primary">
-          <span data-lang="en">Book a Clarity Session</span>
-          <span data-lang="ru">Записаться на сессию</span>
+        <a href="/diagnostic" class="btn-primary">
+          <span data-lang="en">Find where you're stuck · free</span>
+          <span data-lang="ru">Где застрял ваш бизнес · бесплатно</span>
         </a>
-        <a href="#services" class="btn-ghost">
-          <span data-lang="en">See how it works</span>
-          <span data-lang="ru">Как это работает</span>
+        <a href="/method" class="btn-ghost">
+          <span data-lang="en">How TRACE works</span>
+          <span data-lang="ru">Как работает TRACE</span>
         </a>
 <a href="/case-studies.html" class="btn-ghost">
 <span data-lang="en">Selected Work</span>
 <span data-lang="ru">Избранные проекты</span>
 </a>
       </div>
+      <p class="hero-more">
+        <span data-lang="en" class="inline">Ready to talk? <a href="mailto:marina@marinamurray.com">Book a Clarity Session</a></span>
+        <span data-lang="ru" class="inline">Готовы поговорить? <a href="mailto:marina@marinamurray.com">Запишитесь на Clarity Session</a></span>
+      </p>
     </div>
   </section>
 
