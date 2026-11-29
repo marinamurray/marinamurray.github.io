@@ -104,6 +104,20 @@ html[lang=ru] .sitenav .en,html:not([lang=ru]) .sitenav .ru{display:none}
 @media(max-width:640px){.sitenav{padding:1rem 1.25rem}.sitenav .navr,.sitenav .links{gap:.9rem}.sitenav .links a{font-size:.72rem}}
 @media(max-width:420px){.sitenav .links a:nth-child(3){display:none}}
 
+.stuckfig{position:relative;height:clamp(120px,19vw,190px);margin:26px 0 6px}
+.stuckfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stuckfig path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.stuckfig .sl{stroke:var(--teal);stroke-width:2.4}
+.stuckfig .wall{stroke:var(--ink);stroke-width:3;opacity:.75}
+.stuckfig .fwd,.stuckfig .fwdh{stroke:var(--teal);stroke-width:2;stroke-dasharray:6 8;opacity:.45}
+.stuckfig .fwdh{stroke-dasharray:none}
+.stuckfig .pt{stroke:var(--teal);stroke-width:1.6}
+.stuckfig text{font-family:'Caveat',cursive;font-weight:600;font-size:26px}
+.stuckfig .l1{fill:var(--ink);opacity:.7}.stuckfig .l2{fill:var(--teal);font-size:30px}.stuckfig .l3{fill:var(--muted)}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:drawln 1.9s ease-out .2s forwards}
+.stuckfig .fade{opacity:0;animation:fadein .8s ease 2.3s forwards}@keyframes fadein{to{opacity:.45}}
+@keyframes drawln{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}.stuckfig .fade{animation:none;opacity:.45}}
 /* match homepage type scale */
 body{font-size:15.5px;font-weight:300}
 b,strong,th,.index b{font-weight:500}
@@ -146,6 +160,19 @@ td:last-child{font-weight:500}
     <p class="eyebrow pen" data-k="eyebrow"></p>
     <h1 data-k="h1"></h1>
     <p class="lead" data-k="lead"></p>
+    <div class="stuckfig" aria-hidden="true">
+      <svg viewBox="0 0 900 190" preserveAspectRatio="xMidYMid meet">
+        <path class="sl draw" pathLength="1" d="M12 132 C 110 132, 190 112, 290 116 C 370 119, 420 104, 476 98 C 520 94, 556 62, 540 50 C 522 38, 492 88, 528 112 C 566 136, 602 78, 566 70 C 528 62, 516 124, 572 124 C 606 124, 604 86, 588 90 C 574 94, 586 112, 600 106"/>
+        <path class="wall draw" pathLength="1" style="animation-delay:1.9s;animation-duration:.5s" d="M618 40 C 622 70, 614 100, 620 150"/>
+        <path class="fwd fade" d="M640 100 C 720 96, 790 88, 878 82"/>
+        <path class="fwdh draw" pathLength="1" style="animation-delay:3.4s;animation-duration:.3s" d="M864 72 L878 82 L865 94"/>
+        <path class="pt draw" pathLength="1" style="animation-delay:2.2s;animation-duration:.5s" d="M470 26 C 486 30, 500 36, 508 48"/>
+        <path class="pt draw" pathLength="1" style="animation-delay:2.6s;animation-duration:.2s" d="M498 44 L508 48 L510 37"/>
+        <text class="l1" x="14" y="112" data-k="figA"></text>
+        <text class="l2" x="356" y="28" data-k="figB"></text>
+        <text class="l3" x="700" y="66" data-k="figC"></text>
+      </svg>
+    </div>
     <ul class="index" id="index"></ul>
     <div class="jump" id="jump"></div>
   </section>
@@ -161,7 +188,7 @@ td:last-child{font-weight:500}
 {
 const C = {
 en:{sub:"Marina Murray · Business &amp; Marketing", eyebrow:"Services and prices",
- h1:"Where are you stuck right now?",
+ h1:"Where are you stuck right now?", figA:"your business", figB:"stuck here?", figC:"the way forward",
  lead:"Find your situation and see everything that helps with it. My rate is £100 an hour, and you pay only for what you need. Prices are a guide: I confirm a budget before we start.",
  th:["Service","What you get","Price"], thW:["Package","Timeline","What you get","Price"],
  jump:[["#monthly","Monthly packages"],["#bundles","Bundles"],["#clarity","Your first move: Clarity Session"]],
@@ -241,7 +268,7 @@ en:{sub:"Marina Murray · Business &amp; Marketing", eyebrow:"Services and price
  ctaA:"Take the free diagnostic", ctaB:"How the TRACE method works",
  foot:"© Trace · Marina Murray · marinamurray.com · marina@marinamurray.com · Prices in GBP"},
 ru:{sub:"Марина Мюррей · бизнес и маркетинг", eyebrow:"Услуги и цены",
- h1:"Где вы застряли сейчас?",
+ h1:"Где вы застряли сейчас?", figA:"ваш бизнес", figB:"застряли здесь?", figC:"путь вперёд",
  lead:"Найдите свою ситуацию и посмотрите всё, что с ней помогает. Моя ставка £100 в час, вы платите только за то, что нужно. Цены ориентировочные: бюджет я подтверждаю до начала работы.",
  th:["Услуга","Что вы получаете","Цена"], thW:["Пакет","Сроки","Что вы получаете","Цена"],
  jump:[["#monthly","Ежемесячные пакеты"],["#bundles","Пакеты услуг"],["#clarity","Первый шаг: Clarity Session"]],
