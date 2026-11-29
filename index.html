@@ -60,6 +60,11 @@
       text-decoration: none;
     }
 
+.nav-links{display:flex;gap:1.6rem;margin-left:auto;margin-right:1.6rem}
+    .nav-links a{font-family:'DM Sans',sans-serif;font-size:.8rem;letter-spacing:.05em;color:var(--muted);text-decoration:none;transition:color .2s}
+    .nav-links a:hover{color:var(--teal)}
+    @media(max-width:640px){nav{padding:1rem 1.25rem}.nav-links{gap:.9rem;margin-right:.9rem}.nav-links a{font-size:.72rem}}
+
     .lang-switcher {
       display: flex;
       gap: 0;
@@ -519,6 +524,10 @@
 
   <nav>
     <a href="#" class="nav-logo">Trace</a>
+    <div class="nav-links">
+      <a href="/method"><span data-lang="en" class="inline">The method</span><span data-lang="ru" class="inline">Методика</span></a>
+      <a href="/diagnostic"><span data-lang="en" class="inline">Free diagnostic</span><span data-lang="ru" class="inline">Диагностика</span></a>
+    </div>
     <div class="lang-switcher">
       <button class="lang-btn active" onclick="setLang('en')">EN</button>
       <button class="lang-btn" onclick="setLang('ru')">RU</button>
@@ -849,7 +858,9 @@
       document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
       document.querySelector('.lang-btn[onclick="setLang(\'' + lang + '\')"]').classList.add('active');
       document.documentElement.lang = lang;
+      try { localStorage.setItem('trace-lang', lang); } catch (e) {}
     }
+    try { if (localStorage.getItem('trace-lang') === 'ru') setLang('ru'); } catch (e) {}
 
     document.querySelectorAll('a[href^="#"]').forEach(a => {
       a.addEventListener('click', e => {
