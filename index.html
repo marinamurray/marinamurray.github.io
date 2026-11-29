@@ -291,10 +291,11 @@
     .mm { position: relative; min-height: 640px; }
     .mm-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
     .mm-lines path { fill: none; stroke: var(--teal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .mm-lines .ln { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s ease-out; }
+    .mm-lines .ln { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s ease-out; }
     .mm.on .mm-lines .ln { stroke-dashoffset: 0; }
-    .mm-lines .hd { opacity: 0; transition: opacity .4s ease 1.4s; }
-    .mm.on .mm-lines .hd { opacity: 1; }
+    .mm-lines .hd, .mm-lines .bead { opacity: 0; transition: opacity .4s ease 2s; }
+    .mm-lines .bead { fill: var(--bg); stroke: var(--teal); stroke-width: 1.8; }
+    .mm.on .mm-lines .hd, .mm.on .mm-lines .bead { opacity: 1; }
     .mm-hub { position: absolute; left: 0; top: 50%; width: 38%; max-width: 240px; aspect-ratio: 3 / 4; transform: translateY(-50%); border-radius: 999px 999px 18px 18px; overflow: hidden; box-shadow: 0 0 0 8px var(--bg), 0 0 0 9px rgba(15,110,86,.3); z-index: 1; }
     .mm-hub img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; }
     .mm-node { position: absolute; right: 0; width: 38%; z-index: 1; }
@@ -322,7 +323,7 @@
       .trail > span { font-size: 1.4rem; }
     }
     @media (max-width: 480px) { .mm { grid-template-columns: 1fr; } }
-    @media (prefers-reduced-motion: reduce) { .mm-lines .ln { transition: none; stroke-dashoffset: 0; } .mm-lines .hd { transition: none; opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .mm-lines .ln { transition: none; stroke-dashoffset: 0; } .mm-lines .hd, .mm-lines .bead { transition: none; opacity: 1; } }
 
     /* SERVICES */
     .services {
@@ -1029,17 +1030,22 @@ if(mm){
   const draw=()=>{
     if(getComputedStyle(svg).display==='none') return;
     const R=mm.getBoundingClientRect(), H=mm.querySelector('.mm-hub').getBoundingClientRect();
-    const sx=H.right-R.left+16, hy=H.top-R.top+H.height/2;
-    let out='';
-    [...mm.querySelectorAll('.mm-node')].forEach((n,k)=>{
-      const b=n.getBoundingClientRect();
-      const tx=b.left-R.left-12, ty=b.top-R.top+22;
-      const sy=hy+(k-1.5)*26;
-      const mx=sx+(tx-sx)*0.45, my=sy+(ty-sy)*0.5, L=(k===1||k===2)?12:8;
-      const d=`M${f(sx)} ${f(sy)} C ${f(sx+30)} ${f(sy)}, ${f(mx-30)} ${f(my)}, ${f(mx)} ${f(my)} C ${f(mx+L*2.2)} ${f(my-L*2)}, ${f(mx-L*0.6)} ${f(my-L*2.6)}, ${f(mx)} ${f(my)} C ${f(mx+30)} ${f(my)}, ${f(tx-34)} ${f(ty)}, ${f(tx)} ${f(ty)}`;
-      out+=`<path class="ln" pathLength="1" d="${d}"/><path class="hd" d="M${f(tx-10)} ${f(ty-7)} L${f(tx)} ${f(ty)} L${f(tx-10)} ${f(ty+7)}"/>`;
-    });
-    out+=`<circle cx="${f(sx)}" cy="${f(hy)}" r="0"/>`;
+    const nodes=[...mm.querySelectorAll('.mm-node')].map(n=>n.getBoundingClientRect());
+    const sx=H.right-R.left+14, sy=H.top-R.top+H.height*0.55;
+    const px=nodes[0].left-R.left-26;
+    const ys=nodes.map(b=>b.top-R.top+24);
+    const top=ys[0]-30, end=ys[3]+70;
+    const lx=sx+(px-sx)*0.42, ly=sy-6;
+    let d=`M${f(sx)} ${f(sy)} C ${f(sx+20)} ${f(sy)}, ${f(lx-22)} ${f(ly+4)}, ${f(lx)} ${f(ly)}`;
+    d+=` C ${f(lx+26)} ${f(ly-6)}, ${f(lx+14)} ${f(ly-34)}, ${f(lx-2)} ${f(ly-26)} C ${f(lx-18)} ${f(ly-18)}, ${f(lx+2)} ${f(ly+6)}, ${f(lx+22)} ${f(ly-2)}`;
+    d+=` C ${f(px-20)} ${f(ly-14)}, ${f(px-4)} ${f(top+40)}, ${f(px)} ${f(top)}`;
+    d=d; // thread climbs to the top bead, then runs down
+    let spine=`M${f(px)} ${f(top)}`;
+    let y0=top;
+    [...ys, end].forEach((y,k)=>{ const w=(k%2?5:-5); spine+=` C ${f(px+w)} ${f(y0+(y-y0)*0.35)}, ${f(px-w)} ${f(y0+(y-y0)*0.65)}, ${f(px)} ${f(y)}`; y0=y; });
+    let out=`<path class="ln" pathLength="1" d="${d}"/><path class="ln" pathLength="1" style="transition-delay:.9s" d="${spine}"/>`;
+    out+=`<path class="hd" d="M${f(px-7)} ${f(end-10)} L${f(px)} ${f(end)} L${f(px+7)} ${f(end-10)}"/>`;
+    ys.forEach(y=>{ out+=`<circle class="bead" cx="${f(px)}" cy="${f(y)}" r="5.5"/><path class="hd" d="M${f(px+8)} ${f(y)} L${f(px+18)} ${f(y)}"/>`; });
     svg.innerHTML=out;
   };
   new ResizeObserver(draw).observe(mm);
