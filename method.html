@@ -81,8 +81,10 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 .grp{margin:0 0 14px}
 .grp h4{font-size:13px;font-weight:600;margin:0 0 8px;color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.chips li{background:var(--paper);border:1px solid var(--line);padding:7px 12px;font-size:15px;border-radius:2px}
-.step.big .chips li{background:var(--tealbg);border-color:transparent}
+.chips a{display:inline-flex;align-items:center;min-height:40px;background:var(--paper);border:1px solid var(--line);padding:7px 12px;font-size:15px;border-radius:2px;color:var(--ink);text-decoration:none;transition:border-color .15s,color .15s}
+.chips a:hover{border-color:var(--teal);color:var(--teal)}
+.chips a::after{content:'→';margin-left:8px;color:var(--teal);opacity:0;transition:opacity .15s}
+.chips a:hover::after{opacity:1}
 .groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px}
 .note{font-size:15px;color:var(--muted);margin-top:18px}
 .note a{color:var(--teal)}
@@ -149,16 +151,16 @@ const C = {
   methH:"From method to services",
   methP:"Every step has its own tools. The third one, Act, is where most of the work happens.",
   steps:[
-   ["T","Trace","find the knot","We find where the business is stuck and why.",[["",["Free online diagnostic","Clarity Session","Business and marketing audit","Competitor analysis"]]]],
-   ["R","Reframe","see it differently","We decide what the business should want, say and do, and write it down as a plan.",[["",["90-day strategic plan","Brand and business positioning","Product or service positioning","Pricing strategy"]]]],
+   ["T","Trace","find the knot","We find where the business is stuck and why.",[["",["Free online diagnostic@/diagnostic", "Clarity Session@clarity", "Business and marketing audit@analytics", "Competitor analysis@start"]]]],
+   ["R","Reframe","see it differently","We decide what the business should want, say and do, and write it down as a plan.",[["",["90-day strategic plan@start", "Brand and business positioning@brand", "Product or service positioning@start", "Pricing strategy@start"]]]],
    ["A","Act","make it real","The plan becomes real. Here the services come in, chosen for what your business needs.",[
-     ["Brand",["Name and positioning","Logo and visual identity","Brand voice and key messages","Company presentation"]],
-     ["Website",["New website","Copy rewrite and conversion","Google Business Profile and local SEO","Google Analytics set-up"]],
-     ["Social media",["Launch and visual style","Content plan","50 Instagram templates","Posts and Reels"]],
-     ["Design and content",["New or repackaged design","New or repackaged content","Email newsletters and sequences","Online shop growth"]]],"big"],
-   ["C","Calibrate","measure and adjust","We look at what moved and adjust the work.",[["",["Monthly report in plain English","Analytics review","Detailed analytics and channel performance report","Campaign and content adjustments","Monthly support packages"]]]],
-   ["E","Evolve","move forward","The road is clear. With a full, detailed picture of how your business and its marketing perform, you are ready to scale, with my support whenever you need it.",[["",["12-month scaling plan","Full picture of business and marketing performance","New product, service or market","My support, when you need it"]]]]],
-  prices:'Prices for every service are in the <a href="/#services">Services section</a>. My rate is £100 an hour, and you pay only for what you need.',
+     ["Brand",["Name and positioning@start", "Logo and visual identity@brand", "Brand voice and key messages@brand", "Company presentation@brand"]],
+     ["Website",["New website@website", "Copy rewrite and conversion@website-fix", "Google Business Profile and local SEO@found", "Google Analytics set-up@analytics"]],
+     ["Social media",["Launch and visual style@time", "Content plan@time", "50 Instagram templates@time", "Posts and Reels@monthly"]],
+     ["Design and content",["New or repackaged design@brand", "New or repackaged content@time", "Email newsletters and sequences@repeat", "Online shop growth@online"]]],"big"],
+   ["C","Calibrate","measure and adjust","We look at what moved and adjust the work.",[["",["Monthly report in plain English@analytics", "Analytics review@analytics", "Detailed analytics and channel performance report@analytics", "Campaign and content adjustments@monthly", "Monthly support packages@monthly"]]]],
+   ["E","Evolve","move forward","The road is clear. With a full, detailed picture of how your business and its marketing perform, you are ready to scale, with my support whenever you need it.",[["",["12-month scaling plan@next", "Full picture of business and marketing performance@analytics", "New product, service or market@abroad", "My support, when you need it@monthly"]]]]],
+  prices:'These are examples. Click any of them to see the full set of services and prices for that situation on the <a href="/prices">Services and prices</a> page. My rate is £100 an hour, and you pay only for what you need.',
   ctaH:"Where is your trace getting tangled?",
   ctaP:"Start with the free five-minute diagnostic. It shows where your business is stuck and gives you a first move. When you're ready for the full picture, book a Clarity Session.",
   ctaA:"Take the free diagnostic", ctaB:"Book a Clarity Session · £150",
@@ -173,16 +175,16 @@ const C = {
   methH:"От методики к услугам",
   methP:"У каждого шага свои инструменты. Третий шаг, Act, это место, где происходит основная работа.",
   steps:[
-   ["T","Trace","находим узел","Находим, где застрял бизнес и почему.",[["",["Бесплатная онлайн-диагностика","Clarity Session","Аудит бизнеса и маркетинга","Анализ конкурентов"]]]],
-   ["R","Reframe","смотрим иначе","Решаем, чего бизнес должен хотеть, что говорить и что делать, и записываем это в план.",[["",["Стратегический план на 90 дней","Позиционирование бренда и бизнеса","Позиционирование продукта или услуги","Ценовая политика"]]]],
+   ["T","Trace","находим узел","Находим, где застрял бизнес и почему.",[["",["Бесплатная онлайн-диагностика@/diagnostic", "Clarity Session@clarity", "Аудит бизнеса и маркетинга@analytics", "Анализ конкурентов@start"]]]],
+   ["R","Reframe","смотрим иначе","Решаем, чего бизнес должен хотеть, что говорить и что делать, и записываем это в план.",[["",["Стратегический план на 90 дней@start", "Позиционирование бренда и бизнеса@brand", "Позиционирование продукта или услуги@start", "Ценовая политика@start"]]]],
    ["A","Act","делаем","План становится реальностью. Здесь подключаются услуги, подобранные под задачи вашего бизнеса.",[
-     ["Бренд",["Название и позиционирование","Логотип и фирменный стиль","Голос бренда и ключевые сообщения","Презентация компании"]],
-     ["Сайт",["Новый сайт","Переписать тексты и повысить конверсию","Профиль в Google и локальное SEO","Настройка Google Analytics"]],
-     ["Соцсети",["Запуск и визуальный стиль","Контент-план","50 шаблонов для Instagram","Посты и Reels"]],
-     ["Дизайн и контент",["Новый дизайн или переупаковка","Новый контент или переупаковка","Email-рассылки и цепочки писем","Рост интернет-магазина"]]],"big"],
-   ["C","Calibrate","замеряем и подстраиваем","Смотрим, что сдвинулось, и подстраиваем работу.",[["",["Ежемесячный отчёт простым языком","Разбор аналитики","Детальная аналитика и отчёт по эффективности каналов","Корректировка кампаний и контента","Ежемесячные пакеты сопровождения"]]]],
-   ["E","Evolve","движемся вперёд","Путь ясен. С полной детальной картиной эффективности бизнеса и его продвижения вы готовы к масштабированию, а я рядом, если понадобится поддержка.",[["",["План масштабирования на 12 месяцев","Полная картина эффективности бизнеса и продвижения","Новый продукт, услуга или рынок","Моя поддержка, когда она нужна"]]]]],
-  prices:'Цены на все услуги в <a href="/#services">разделе «Услуги»</a>. Моя ставка £100 в час, вы платите только за то, что нужно.',
+     ["Бренд",["Название и позиционирование@start", "Логотип и фирменный стиль@brand", "Голос бренда и ключевые сообщения@brand", "Презентация компании@brand"]],
+     ["Сайт",["Новый сайт@website", "Переписать тексты и повысить конверсию@website-fix", "Профиль в Google и локальное SEO@found", "Настройка Google Analytics@analytics"]],
+     ["Соцсети",["Запуск и визуальный стиль@time", "Контент-план@time", "50 шаблонов для Instagram@time", "Посты и Reels@monthly"]],
+     ["Дизайн и контент",["Новый дизайн или переупаковка@brand", "Новый контент или переупаковка@time", "Email-рассылки и цепочки писем@repeat", "Рост интернет-магазина@online"]]],"big"],
+   ["C","Calibrate","замеряем и подстраиваем","Смотрим, что сдвинулось, и подстраиваем работу.",[["",["Ежемесячный отчёт простым языком@analytics", "Разбор аналитики@analytics", "Детальная аналитика и отчёт по эффективности каналов@analytics", "Корректировка кампаний и контента@monthly", "Ежемесячные пакеты сопровождения@monthly"]]]],
+   ["E","Evolve","движемся вперёд","Путь ясен. С полной детальной картиной эффективности бизнеса и его продвижения вы готовы к масштабированию, а я рядом, если понадобится поддержка.",[["",["План масштабирования на 12 месяцев@next", "Полная картина эффективности бизнеса и продвижения@analytics", "Новый продукт, услуга или рынок@abroad", "Моя поддержка, когда она нужна@monthly"]]]]],
+  prices:'Это примеры. Нажмите на любой, чтобы увидеть все услуги и цены для этой ситуации на странице <a href="/prices">«Услуги и цены»</a>. Моя ставка £100 в час, вы платите только за то, что нужно.',
   ctaH:"Где запутывается ваш след?",
   ctaP:"Начните с бесплатной пятиминутной диагностики. Она покажет, где застрял ваш бизнес, и даст первый шаг. Когда будете готовы к полной картине, запишитесь на Clarity Session. Работаю на русском и английском.",
   ctaA:"Пройти бесплатную диагностику", ctaB:"Записаться на Clarity Session · £150",
@@ -192,13 +194,14 @@ let L = "en";
 try{ L = localStorage.getItem("trace-lang") || ((navigator.language||"").toLowerCase().startsWith("ru")?"ru":"en"); }catch(e){}
 const X=[90,265,440,615,740];
 document.getElementById("pts").innerHTML = ["T","R","A","C","E"].map((l,n)=>`<circle cx="${X[n]}" cy="${n==4?92:95}" r="7"/><text x="${X[n]}" y="62">${l}</text>`).join("");
+const chip=i=>{const [t,h]=i.split('@');return `<li><a href="${h.startsWith('/')?h:'/prices#'+h}">${t}</a></li>`};
 function render(){
   const T = C[L];
   document.documentElement.lang = L==="ru"?"ru":"en-GB";
   document.title = L==="ru"?"Методика TRACE":"The TRACE method";
   for(const el of document.querySelectorAll("[data-k]")){ const v=T[el.dataset.k]; if(typeof v==="string") el.innerHTML=v; }
   document.getElementById("gaps").innerHTML = T.gaps.map(([w,p])=>`<div class="gap"><span class="pen">${w}</span><p>${p}</p></div>`).join("");
-  document.getElementById("steps").innerHTML = T.steps.map(([l,w,s,p,groups,big])=>`<div class="step${big?" big":""}"><span class="L">${l}</span><div><h3>${w}<span>${s}</span></h3><p>${p}</p>${groups.length>1?`<div class="groups">${groups.map(([h,items])=>`<div class="grp"><h4>${h}</h4><ul class="chips">${items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("")}</div>`:`<ul class="chips">${groups[0][1].map(i=>`<li>${i}</li>`).join("")}</ul>`}</div></div>`).join("");
+  document.getElementById("steps").innerHTML = T.steps.map(([l,w,s,p,groups,big])=>`<div class="step${big?" big":""}"><span class="L">${l}</span><div><h3>${w}<span>${s}</span></h3><p>${p}</p>${groups.length>1?`<div class="groups">${groups.map(([h,items])=>`<div class="grp"><h4>${h}</h4><ul class="chips">${items.map(chip).join("")}</ul></div>`).join("")}</div>`:`<ul class="chips">${groups[0][1].map(chip).join("")}</ul>`}</div></div>`).join("");
   for(const b of document.querySelectorAll(".lang button")) b.setAttribute("aria-pressed", b.dataset.l===L);
 }
 document.querySelector(".lang").addEventListener("click",e=>{
