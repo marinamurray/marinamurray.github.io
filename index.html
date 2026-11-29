@@ -325,6 +325,12 @@
     @media (max-width: 480px) { .mm { grid-template-columns: 1fr; } }
     @media (prefers-reduced-motion: reduce) { .mm-lines .ln { transition: none; stroke-dashoffset: 0; } .mm-lines .hd, .mm-lines .bead { transition: none; opacity: 1; } }
 
+    .to-prices { margin-top: 3rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; border-top: 0.5px solid rgba(255,255,255,0.12); padding-top: 2.5rem; }
+    .to-prices-note { font-family: 'Caveat', cursive; font-weight: 500; font-size: clamp(1.7rem, 2.8vw, 2.2rem); line-height: 1.2; color: #9FE1CB; max-width: 22ch; margin: 0; transform: rotate(-2deg); }
+    .to-prices-arrow { width: 150px; height: 62px; flex: none; overflow: visible; }
+    .to-prices-arrow path { fill: none; stroke: #9FE1CB; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (max-width: 700px) { .to-prices-arrow { transform: rotate(70deg); width: 90px; height: 40px; margin-left: 2rem; } }
+
     /* SERVICES */
     .services {
       padding: 6rem 2.5rem;
@@ -866,7 +872,7 @@
       <div style="background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.1);border-radius:4px;padding:2.5rem;margin-bottom:2rem;">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
           <div>
-            <div style="font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--teal);margin-bottom:0.5rem;">01</div>
+            
             <div style="font-size:1.3rem;font-weight:500;color:#fff;">Clarity Session</div>
           </div>
           <div style="color:var(--teal);font-size:1rem;font-weight:400;">£150 · fixed price</div>
@@ -882,11 +888,12 @@
       </div>
 
       <!-- SERVICES GRID -->
-      <div style="margin-top:3rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;border-top:0.5px solid rgba(255,255,255,0.12);padding-top:2.5rem;">
-        <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,2.6vw,2rem);font-weight:300;color:#fff;line-height:1.25;max-width:30ch;margin:0;">
+      <div class="to-prices">
+        <p class="to-prices-note">
           <span data-lang="en">Every situation, every service and every price, in one place.</span>
           <span data-lang="ru">Все ситуации, все услуги и все цены в одном месте.</span>
         </p>
+        <svg class="to-prices-arrow" viewBox="0 0 170 70" aria-hidden="true"><path d="M6 18 C 40 6, 70 8, 88 26 C 100 38, 86 52, 76 42 C 66 32, 90 22, 112 32 C 132 41, 146 46, 160 48"/><path d="M148 38 L161 48 L147 57"/></svg>
         <a href="/prices" class="btn-primary" style="font-size:0.95rem;padding:1rem 2.2rem;">
           <span data-lang="en" class="inline">Services and prices →</span>
           <span data-lang="ru" class="inline">Услуги и цены →</span>
