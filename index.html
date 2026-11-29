@@ -287,7 +287,7 @@
     }
 
     /* MIND MAP (story) */
-    .story { align-items: center; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); padding-bottom: 3rem; }
+    .story { align-items: center; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); gap: 3rem; padding-bottom: 3rem; }
     .mm { position: relative; min-height: 640px; }
     .mm-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
     .mm-lines path { fill: none; stroke: var(--teal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -295,9 +295,9 @@
     .mm.on .mm-lines .ln { stroke-dashoffset: 0; }
     .mm-lines .hd { opacity: 0; transition: opacity .4s ease 1.4s; }
     .mm.on .mm-lines .hd { opacity: 1; }
-    .mm-hub { position: absolute; left: 0; top: 50%; width: 46%; max-width: 250px; aspect-ratio: 3 / 4; transform: translateY(-50%); border-radius: 999px 999px 18px 18px; overflow: hidden; box-shadow: 0 0 0 8px var(--bg), 0 0 0 9px rgba(15,110,86,.3); z-index: 1; }
+    .mm-hub { position: absolute; left: 0; top: 50%; width: 38%; max-width: 240px; aspect-ratio: 3 / 4; transform: translateY(-50%); border-radius: 999px 999px 18px 18px; overflow: hidden; box-shadow: 0 0 0 8px var(--bg), 0 0 0 9px rgba(15,110,86,.3); z-index: 1; }
     .mm-hub img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; }
-    .mm-node { position: absolute; right: 0; width: 44%; z-index: 1; }
+    .mm-node { position: absolute; right: 0; width: 38%; z-index: 1; }
     .mm-node p { font-size: .86rem; line-height: 1.6; color: var(--muted); font-weight: 300; margin: .15rem 0 0; }
     .mm-mark { font-family: 'Caveat', cursive; font-weight: 600; font-size: 2.8rem; line-height: 1; color: var(--teal); }
     .mm-node.n1 { top: 0; }
