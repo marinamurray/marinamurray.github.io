@@ -389,6 +389,12 @@
     .tr-fig text { font-family: 'Caveat', cursive; font-weight: 600; font-size: 26px; fill: var(--ink); opacity: .75; }
     .tr-fig text.t { fill: var(--teal); opacity: 1; font-size: 30px; }
     .tr-how h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.1; margin-bottom: 0.75rem; }
+    .tr-gaps { margin: 1.25rem 0 0; border-top: 0.5px solid var(--border); }
+    .tr-gap { display: grid; grid-template-columns: 11rem minmax(0,1fr); gap: 1.5rem; align-items: baseline; padding: 1rem 0; border-bottom: 0.5px dashed var(--border); }
+    .tr-gap .pen { font-family: 'Caveat', cursive; font-weight: 600; font-size: 1.6rem; line-height: 1.1; color: var(--teal); }
+    .tr-gap p { font-size: 1rem; font-weight: 300; line-height: 1.7; margin: 0; }
+    .tr-punch { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(1.4rem, 2.6vw, 1.8rem); line-height: 1.35; max-width: 36ch; margin-top: 1.75rem; }
+    @media (max-width: 640px) { .tr-gap { grid-template-columns: minmax(0,1fr); gap: .2rem; } }
     .tr-steps { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 0.5px solid var(--border); }
     .tr-steps li { display: grid; grid-template-columns: 4.5rem minmax(0,1fr); gap: 1.5rem; padding: 1.75rem 0; border-bottom: 0.5px solid var(--border); }
     .tr-steps .L { font-family: 'Caveat', cursive; font-weight: 600; font-size: 4.2rem; line-height: .8; color: var(--teal); }
@@ -766,7 +772,15 @@
         <text x="78" y="28"><tspan data-lang="en">want</tspan><tspan data-lang="ru">хотим</tspan></text><text x="78" y="88"><tspan data-lang="en">say</tspan><tspan data-lang="ru">говорим</tspan></text><text x="78" y="148"><tspan data-lang="en">do</tspan><tspan data-lang="ru">делаем</tspan></text><text x="78" y="208"><tspan data-lang="en">feel</tspan><tspan data-lang="ru">чувствуем</tspan></text>
         <text class="t" x="612" y="108"><tspan data-lang="en">your trace</tspan><tspan data-lang="ru">ваш след</tspan></text>
       </svg>
-      <h3><span data-lang="en">Five steps to a clear trace</span><span data-lang="ru">Пять шагов к чёткому следу</span></h3>
+      <h3><span data-lang="en">What being stuck really looks like</span><span data-lang="ru">Как на самом деле выглядит застревание</span></h3>
+      <div class="tr-gaps">
+        <div class="tr-gap"><span class="pen"><span data-lang="en" class="inline">want ≠ say</span><span data-lang="ru" class="inline">хотим ≠ говорим</span></span><p><span data-lang="en" class="inline">You want premium clients. Your website says “affordable”.</span><span data-lang="ru" class="inline">Вы хотите премиальных клиентов. А сайт говорит «недорого».</span></p></div>
+        <div class="tr-gap"><span class="pen"><span data-lang="en" class="inline">say ≠ do</span><span data-lang="ru" class="inline">говорим ≠ делаем</span></span><p><span data-lang="en" class="inline">You promise a personal service. Calls go to voicemail.</span><span data-lang="ru" class="inline">Вы обещаете личный подход. А звонки уходят на автоответчик.</span></p></div>
+        <div class="tr-gap"><span class="pen"><span data-lang="en" class="inline">do ≠ feel</span><span data-lang="ru" class="inline">делаем ≠ чувствуем</span></span><p><span data-lang="en" class="inline">The work is excellent. Getting it done feels like a struggle, for everyone, you included.</span><span data-lang="ru" class="inline">Работа отличная. Но даётся она через силу, всем, и вам тоже.</span></p></div>
+        <div class="tr-gap"><span class="pen"><span data-lang="en" class="inline">want ≠ do</span><span data-lang="ru" class="inline">хотим ≠ делаем</span></span><p><span data-lang="en" class="inline">You want to grow. Every hour goes on today's orders.</span><span data-lang="ru" class="inline">Вы хотите расти. А каждый час уходит на сегодняшние заказы.</span></p></div>
+      </div>
+      <p class="tr-punch"><span data-lang="en">Customers can't always name the gap. But they feel it, and they remember the gap, not the promise.</span><span data-lang="ru">Клиент не всегда может назвать этот разрыв. Но он его чувствует и запоминает разрыв, а не обещание.</span></p>
+      <h3 style="margin-top:3.5rem"><span data-lang="en">Five steps to a clear trace</span><span data-lang="ru">Пять шагов к чёткому следу</span></h3>
       <p class="tr-lead m"><span data-lang="en">The method is named after the business, and the business is named after the idea. Each step brings the four lines a little closer together.</span><span data-lang="ru">Методика названа по имени компании, а компания по имени идеи. Каждый шаг сводит четыре линии чуть ближе друг к другу.</span></p>
       <ol class="tr-steps">
         <li><span class="L">T</span><div>
