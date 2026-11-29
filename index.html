@@ -1034,11 +1034,12 @@ if(mm){
     const sx=H.right-R.left+14, sy=H.top-R.top+H.height*0.55;
     const px=nodes[0].left-R.left-26;
     const ys=nodes.map(b=>b.top-R.top+24);
-    const top=ys[0]-30, end=ys[3]+70;
+    const top=ys[0], end=ys[3]+70;
     const lx=sx+(px-sx)*0.42, ly=sy-6;
     let d=`M${f(sx)} ${f(sy)} C ${f(sx+20)} ${f(sy)}, ${f(lx-22)} ${f(ly+4)}, ${f(lx)} ${f(ly)}`;
     d+=` C ${f(lx+26)} ${f(ly-6)}, ${f(lx+14)} ${f(ly-34)}, ${f(lx-2)} ${f(ly-26)} C ${f(lx-18)} ${f(ly-18)}, ${f(lx+2)} ${f(ly+6)}, ${f(lx+22)} ${f(ly-2)}`;
-    d+=` C ${f(px-20)} ${f(ly-14)}, ${f(px-4)} ${f(top+40)}, ${f(px)} ${f(top)}`;
+    const jy=Math.min(Math.max(ly,ys[1]+18),ys[2]-18);
+    d+=` C ${f(lx+44)} ${f(ly-8)}, ${f(px-30)} ${f(jy)}, ${f(px)} ${f(jy)}`;
     d=d; // thread climbs to the top bead, then runs down
     let spine=`M${f(px)} ${f(top)}`;
     let y0=top;
