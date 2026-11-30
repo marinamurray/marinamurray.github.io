@@ -69,7 +69,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 @media(max-width:720px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}.gap{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(max-width:420px){.steps li{grid-template-columns:2.8rem minmax(0,1fr);gap:12px}.steps .L{font-size:50px}}
 @media(prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}}
-.lineFig{position:relative;height:clamp(120px,18vw,160px);margin:26px 0 0}
+.lineFig{position:relative;height:clamp(110px,16vw,150px);margin:0 0 18px}
 .lineFig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .lineFig text{font-family:'Caveat',cursive;font-weight:600;font-size:34px;fill:var(--teal);text-anchor:middle}
 .lineFig circle{fill:var(--bg);stroke:var(--teal);stroke-width:2.4}
@@ -120,6 +120,9 @@ h2{font-weight:400;font-size:clamp(1.9rem,3.4vw,2.6rem)}
 .grp h4{font-weight:500;font-size:.8rem;letter-spacing:.04em}
 .step .L{font-size:58px}
 .cta h2{font-size:clamp(1.8rem,3vw,2.3rem)}
+.step .L{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.step .ico{width:30px;height:30px;overflow:visible}
+.step .ico path,.step .ico circle{fill:none;stroke:var(--teal);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -138,10 +141,6 @@ h2{font-weight:400;font-size:clamp(1.9rem,3.4vw,2.6rem)}
   <small data-k="sub" hidden></small>
 
   <section class="hero">
-    <p class="eyebrow pen" data-k="eyebrow"></p>
-    <h1 data-k="h1"></h1>
-    <p class="lead" data-k="lead1"></p>
-    <p class="lead" data-k="lead2"></p>
     <div class="lineFig" aria-hidden="true">
       <svg viewBox="0 0 800 140" preserveAspectRatio="xMidYMid meet">
         <path class="main draw" pathLength="1" d="M20 96 C 160 92, 260 100, 400 94 S 640 90, 770 92"/>
@@ -149,6 +148,10 @@ h2{font-weight:400;font-size:clamp(1.9rem,3.4vw,2.6rem)}
         <g id="pts"></g>
       </svg>
     </div>
+    <p class="eyebrow pen" data-k="eyebrow"></p>
+    <h1 data-k="h1"></h1>
+    <p class="lead" data-k="lead1"></p>
+    <p class="lead" data-k="lead2"></p>
   </section>
 
 
@@ -227,13 +230,19 @@ let L = "en";
 try{ L = localStorage.getItem("trace-lang") || ((navigator.language||"").toLowerCase().startsWith("ru")?"ru":"en"); }catch(e){}
 const X=[90,265,440,615,740];
 document.getElementById("pts").innerHTML = ["T","R","A","C","E"].map((l,n)=>`<circle cx="${X[n]}" cy="${n==4?92:95}" r="7"/><text x="${X[n]}" y="62">${l}</text>`).join("");
+const ICON={
+ T:'<circle cx="11.5" cy="11.5" r="7"/><path d="M16.8 16.8 L24 24"/>',
+ R:'<path d="M5 13 A 8.5 8.5 0 0 1 20 7.5"/><path d="M20.5 2.5 L20.2 7.8 L15 7.6"/><path d="M23 15 A 8.5 8.5 0 0 1 8 20.5"/><path d="M7.5 25.5 L7.8 20.2 L13 20.4"/>',
+ A:'<path d="M5 23 L7 17 L18.5 5.5 L22.5 9.5 L11 21 Z"/><path d="M7 17 L11 21"/><path d="M16.5 7.5 L20.5 11.5"/>',
+ C:'<path d="M3.5 20 A 10.5 10.5 0 0 1 24.5 20"/><path d="M14 20 L19.5 11.5"/><path d="M6 13.5 L7.6 14.6 M14 9.5 L14 11.4 M22 13.5 L20.4 14.6"/><circle cx="14" cy="20" r="1.4"/>',
+ E:'<path d="M4.5 23.5 C 10 18.5, 14 14.5, 22 6"/><path d="M14.5 5.5 L22.3 5.7 L22.5 13.5"/>'};
 const chip=i=>{const [t,h]=i.split('@');return `<li><a href="${h.startsWith('/')?h:'/prices#'+h}">${t}</a></li>`};
 function render(){
   const T = C[L];
   document.documentElement.lang = L==="ru"?"ru":"en-GB";
   document.title = L==="ru"?"Методика TRACE":"The TRACE method";
   for(const el of document.querySelectorAll("[data-k]")){ const v=T[el.dataset.k]; if(typeof v==="string") el.innerHTML=v; }
-  document.getElementById("steps").innerHTML = T.steps.map(([l,w,s,p,groups,big])=>`<div class="step${big?" big":""}"><span class="L">${l}</span><div><h3>${w}<span>${s}</span></h3><p>${p}</p>${groups.length>1?`<div class="groups">${groups.map(([h,items])=>`<div class="grp"><h4>${h}</h4><ul class="chips">${items.map(chip).join("")}</ul></div>`).join("")}</div>`:`<ul class="chips">${groups[0][1].map(chip).join("")}</ul>`}</div></div>`).join("");
+  document.getElementById("steps").innerHTML = T.steps.map(([l,w,s,p,groups,big])=>`<div class="step${big?" big":""}"><span class="L">${l}<svg class="ico" viewBox="0 0 28 28" aria-hidden="true">${ICON[l]}</svg></span><div><h3>${w}<span>${s}</span></h3><p>${p}</p>${groups.length>1?`<div class="groups">${groups.map(([h,items])=>`<div class="grp"><h4>${h}</h4><ul class="chips">${items.map(chip).join("")}</ul></div>`).join("")}</div>`:`<ul class="chips">${groups[0][1].map(chip).join("")}</ul>`}</div></div>`).join("");
   for(const b of document.querySelectorAll(".lang button")) b.setAttribute("aria-pressed", b.dataset.l===L);
 }
 document.querySelector(".lang").addEventListener("click",e=>{
