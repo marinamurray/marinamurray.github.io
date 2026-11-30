@@ -69,7 +69,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 @media(max-width:720px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}.gap{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(max-width:420px){.steps li{grid-template-columns:2.8rem minmax(0,1fr);gap:12px}.steps .L{font-size:50px}}
 @media(prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}}
-.lineFig{position:relative;height:clamp(110px,16vw,150px);margin:0 0 18px}
+.lineFig{position:relative;height:clamp(110px,16vw,150px);margin:4px 0 14px}
 .lineFig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .lineFig text{font-family:'Caveat',cursive;font-weight:600;font-size:34px;fill:var(--teal);text-anchor:middle}
 .lineFig circle{fill:var(--bg);stroke:var(--teal);stroke-width:2.4}
@@ -141,6 +141,7 @@ h2{font-weight:400;font-size:clamp(1.9rem,3.4vw,2.6rem)}
   <small data-k="sub" hidden></small>
 
   <section class="hero">
+    <p class="eyebrow pen" data-k="eyebrow"></p>
     <div class="lineFig" aria-hidden="true">
       <svg viewBox="0 0 800 140" preserveAspectRatio="xMidYMid meet">
         <path class="main draw" pathLength="1" d="M20 96 C 160 92, 260 100, 400 94 S 640 90, 770 92"/>
@@ -148,7 +149,6 @@ h2{font-weight:400;font-size:clamp(1.9rem,3.4vw,2.6rem)}
         <g id="pts"></g>
       </svg>
     </div>
-    <p class="eyebrow pen" data-k="eyebrow"></p>
     <h1 data-k="h1"></h1>
     <p class="lead" data-k="lead1"></p>
     <p class="lead" data-k="lead2"></p>
