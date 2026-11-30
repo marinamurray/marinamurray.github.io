@@ -106,8 +106,9 @@ footer{font-size:13px;color:var(--muted);margin-top:30px;border-top:1px solid va
 .sitenav .lang button{font:500 .75rem/1 'DM Sans',sans-serif;letter-spacing:.05em;padding:.5rem 1rem;min-height:32px;min-width:0;border:0;background:transparent;color:var(--muted);cursor:pointer}
 .sitenav .lang button[aria-pressed=true]{background:var(--teal);color:#fff}
 html[lang=ru] .sitenav .en,html:not([lang=ru]) .sitenav .ru{display:none}
-@media(max-width:640px){.sitenav{padding:1rem 1.25rem}.sitenav .navr,.sitenav .links{gap:.9rem}.sitenav .links a{font-size:.72rem}}
-@media(max-width:420px){.sitenav .links a:nth-child(3){display:none}}
+@media(max-width:760px){.sitenav{flex-wrap:wrap;row-gap:.55rem;padding:.8rem 1.25rem .7rem}.sitenav .logo{font-size:1.45rem}.sitenav .navr{display:contents}.sitenav .links{order:3;width:100%;justify-content:space-between;gap:.5rem;padding-top:.55rem;border-top:.5px solid var(--line)}.sitenav .links a{font-size:.8rem;white-space:nowrap}}
+
+@media(max-width:360px){.sitenav .links a{font-size:.72rem;letter-spacing:0}}
 </style>
 </head>
 <body>

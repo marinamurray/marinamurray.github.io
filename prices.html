@@ -101,8 +101,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 .sitenav .lang button{font:500 .75rem/1 'DM Sans',sans-serif;letter-spacing:.05em;padding:.5rem 1rem;min-height:32px;min-width:0;border:0;background:transparent;color:var(--muted);cursor:pointer}
 .sitenav .lang button[aria-pressed=true]{background:var(--teal);color:#fff}
 html[lang=ru] .sitenav .en,html:not([lang=ru]) .sitenav .ru{display:none}
-@media(max-width:640px){.sitenav{padding:1rem 1.25rem}.sitenav .navr,.sitenav .links{gap:.9rem}.sitenav .links a{font-size:.72rem}}
-@media(max-width:420px){.sitenav .links a:nth-child(3){display:none}}
+@media(max-width:760px){.sitenav{flex-wrap:wrap;row-gap:.55rem;padding:.8rem 1.25rem .7rem}.sitenav .logo{font-size:1.45rem}.sitenav .navr{display:contents}.sitenav .links{order:3;width:100%;justify-content:space-between;gap:.5rem;padding-top:.55rem;border-top:.5px solid var(--line)}.sitenav .links a{font-size:.8rem;white-space:nowrap}}
+
 
 .stuckfig{position:relative;height:clamp(120px,19vw,190px);margin:26px 0 6px}
 .stuckfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -153,8 +153,9 @@ td:last-child{font-weight:500}
 .index .tog::after{transform:translate(-50%,-50%) rotate(90deg)}
 .index details[open] .tog::after{transform:translate(-50%,-50%) rotate(0deg)}
 .index .acc{padding:6px 18px 22px calc(18px + 2.4em + 14px)}
-.index details{scroll-margin-top:90px}
+.index details{scroll-margin-top:90px}@media(max-width:760px){.index details{scroll-margin-top:120px}}
 @media(max-width:700px){.index summary{grid-template-columns:2em minmax(0,1fr) 24px}.index .acc{padding:6px 14px 18px}}
+@media(max-width:360px){.sitenav .links a{font-size:.72rem;letter-spacing:0}}
 </style>
 </head>
 <body>

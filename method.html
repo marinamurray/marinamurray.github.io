@@ -102,8 +102,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 .sitenav .lang button{font:500 .75rem/1 'DM Sans',sans-serif;letter-spacing:.05em;padding:.5rem 1rem;min-height:32px;min-width:0;border:0;background:transparent;color:var(--muted);cursor:pointer}
 .sitenav .lang button[aria-pressed=true]{background:var(--teal);color:#fff}
 html[lang=ru] .sitenav .en,html:not([lang=ru]) .sitenav .ru{display:none}
-@media(max-width:640px){.sitenav{padding:1rem 1.25rem}.sitenav .navr,.sitenav .links{gap:.9rem}.sitenav .links a{font-size:.72rem}}
-@media(max-width:420px){.sitenav .links a:nth-child(3){display:none}}
+@media(max-width:760px){.sitenav{flex-wrap:wrap;row-gap:.55rem;padding:.8rem 1.25rem .7rem}.sitenav .logo{font-size:1.45rem}.sitenav .navr{display:contents}.sitenav .links{order:3;width:100%;justify-content:space-between;gap:.5rem;padding-top:.55rem;border-top:.5px solid var(--line)}.sitenav .links a{font-size:.8rem;white-space:nowrap}}
+
 
 /* match homepage type scale */
 body{font-size:15.5px;font-weight:300}
@@ -123,6 +123,7 @@ h2{font-weight:400;font-size:clamp(1.9rem,3.4vw,2.6rem)}
 .step .L{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .step .ico{width:30px;height:30px;overflow:visible}
 .step .ico path,.step .ico circle{fill:none;stroke:var(--teal);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:360px){.sitenav .links a{font-size:.72rem;letter-spacing:0}}
 </style>
 </head>
 <body>
