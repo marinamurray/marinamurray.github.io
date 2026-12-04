@@ -428,12 +428,24 @@ function result(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{ for(const b of document.querySelectorAll(".bar i")) b.style.width = b.dataset.w+"%"; }));
   const summary = `${T.sumHead}\n\n${T.sumStuck}: ${flowing?T.sumFlow:A.name}\n\n` + ranked.map(k=>`${ar(k).label}: ${s[k]}%`).join("\n") + `\n\n${T.sumEnd}`;
   const copy = async(txt,el,msg)=>{ try{ await navigator.clipboard.writeText(txt); $(el).textContent = msg; }catch(e){ $(el).textContent = T.noCopy; } };
-  $("copy").addEventListener("click",()=>copy(summary,"t1",T.copied));
+  try{ gtag("event","diagnostic_complete",{result: flowing ? "flowing" : top}); }catch(e){}
+  $("copy").addEventListener("click",()=>{ try{ gtag("event","copy_results",{result: flowing ? "flowing" : top}); }catch(e){} copy(summary,"t1",T.copied); });
   $("share").addEventListener("click",()=>copy(T.shareMsg,"t2",T.shared));
   $("again").addEventListener("click",()=>{ ans = new Array(Q.length).fill(null); i=0; show("quiz"); renderQ(); });
 }
 staticText();
 }
+</script>
+<!-- Lead tracking for Google Analytics (sent only if cookies accepted) -->
+<script>
+(function(){
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a,button'); if(!a) return;
+    var h=a.getAttribute('href')||'';
+    if(h.indexOf('mailto:')===0){ gtag('event','email_click',{link_location:location.pathname}); }
+    else if(/clarity session/i.test(a.textContent)){ gtag('event','clarity_click',{link_location:location.pathname}); }
+  },true);
+})();
 </script>
 <!-- Cookie consent banner (Google Analytics G-R0QJY3S8R8 loads only after Accept) -->
 <style>

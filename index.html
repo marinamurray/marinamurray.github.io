@@ -963,6 +963,17 @@
       }
     }
   </script>
+<!-- Lead tracking for Google Analytics (sent only if cookies accepted) -->
+<script>
+(function(){
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a,button'); if(!a) return;
+    var h=a.getAttribute('href')||'';
+    if(h.indexOf('mailto:')===0){ gtag('event','email_click',{link_location:location.pathname}); }
+    else if(/clarity session/i.test(a.textContent)){ gtag('event','clarity_click',{link_location:location.pathname}); }
+  },true);
+})();
+</script>
 <!-- Cookie consent banner (Google Analytics G-R0QJY3S8R8 loads only after Accept) -->
 <style>
 #cc-banner{position:fixed;left:1.25rem;right:1.25rem;bottom:1.25rem;max-width:560px;margin:0 auto;background:#faf9f6;color:#1a1a18;border:0.5px solid rgba(26,26,24,.2);box-shadow:0 8px 30px rgba(0,0,0,.08);padding:1.25rem 1.5rem;font-family:"DM Sans",sans-serif;font-size:.875rem;line-height:1.55;z-index:1000;display:none}
