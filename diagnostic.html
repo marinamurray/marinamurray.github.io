@@ -9,12 +9,12 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where is your business stuck?</title>
-<meta name="description" content="Free 5-minute diagnostic for small and family business owners in the UK. Find the knot that is holding your business back and your first step forward.">
+<meta name="description" content="Free 5-minute diagnostic for small and family business owners in the UK. Find the knot that is holding your business back, what it costs you, and a 30-day plan to untie it.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trace · Marina Murray">
 <meta property="og:url" content="https://marinamurray.com/diagnostic">
 <meta property="og:title" content="Where is your business stuck? Free diagnostic — Trace">
-<meta property="og:description" content="Free 5-minute diagnostic for small and family business owners in the UK. Find the knot that is holding your business back and your first step forward.">
+<meta property="og:description" content="Free 5-minute diagnostic for small and family business owners in the UK. Find the knot that is holding your business back, what it costs you, and a 30-day plan to untie it.">
 <meta property="og:image" content="https://marinamurray.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -127,8 +127,62 @@ html[lang=ru] .sitenav .en,html:not([lang=ru]) .sitenav .ru{display:none}
 @media(max-width:760px){.sitenav{flex-wrap:wrap;row-gap:.55rem;padding:.8rem 1.25rem .7rem}.sitenav .logo{font-size:1.45rem}.sitenav .navr{display:contents}.sitenav .links{order:3;width:100%;justify-content:space-between;gap:.5rem;padding-top:.55rem;border-top:.5px solid var(--line)}.sitenav .links a{font-size:.8rem;white-space:nowrap}}
 
 @media(max-width:360px){.sitenav .links a{font-size:.72rem;letter-spacing:0}}
+
+/* v2: landing blocks, pause cards, gate form, richer result */
+.block{margin-top:clamp(48px,8vw,80px);padding-top:28px;border-top:1px solid var(--line)}
+.fam{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.fam li{background:var(--paper);border:1px solid var(--line);padding:18px 20px;display:flex;flex-direction:column;gap:10px;justify-content:space-between;transition:border-color .2s}
+.fam li:hover{border-color:var(--teal)}
+.fam .quote{font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.25;font-weight:500}
+.fam .zone{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);font-weight:600}
+.famp{font-size:17px;max-width:60ch;margin:20px 0 0}
+.get{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px 28px}
+.get li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;align-items:baseline}
+.get .num{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--teal);line-height:1}
+.get b{display:block;font-weight:600}
+.get li span:last-child{color:var(--muted)}
+.get li b{color:var(--ink)}
+.why p{max-width:62ch;margin:0 0 12px;font-size:17px}
+.why p:first-child{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3.2vw,27px);line-height:1.3;font-style:italic}
+.final{text-align:center;border-top:0}
+.tip{color:var(--muted);margin:0 0 16px}
+.qlabel span:last-child{color:var(--muted)}
+.pausecard{margin:56px 0 30px;padding:clamp(24px,4vw,36px);background:var(--tealbg);border-left:3px solid var(--teal)}
+.pausecard h2{margin-bottom:8px}
+.pausecard p{font-size:18px;max-width:46ch;margin:0 0 20px}
+.fig.small{height:clamp(70px,14vw,110px)}
+#gform{display:grid;gap:16px;margin-top:26px;max-width:560px}
+.fld{display:grid;gap:6px;font-size:14px;font-weight:600}
+.fld input,.fld textarea{font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:2px}
+.fld input:focus,.fld textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.chk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:14px;color:var(--muted)}
+.chk input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--teal)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.gerr{color:#B3261E;font-size:14px;min-height:1.2em;margin:0}
+.gnote{font-size:13px;color:var(--muted);margin:0}
+.gnote a{color:inherit}
+#gbtn{justify-self:start}
+.sev{margin:16px 0 0;padding:12px 16px;border:1px solid var(--line);font-size:15px;max-width:60ch}
+.sev b{display:block;color:var(--teal)}
+.sev-hard{border-color:var(--teal)}
+.feel{margin:18px 0 0;font-size:17px;max-width:60ch}
+.sent{font-size:14px;color:var(--muted);margin:12px 0 0}
+.bar .t{position:relative}
+.bar .mark{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--ink);opacity:.25}
+.bar.hi .t i{background:var(--ink);opacity:.7}
+.signs,.clist{margin:0;padding-left:1.2em;display:grid;gap:8px;max-width:64ch}
+.askq{margin-top:14px!important;font-size:15px}
+.note{color:var(--muted);font-size:14px}
+.plan{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.plan label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;background:var(--paper);border:1px solid var(--line);cursor:pointer}
+.plan input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal)}
+.plan b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.plan input:checked+span{opacity:.55;text-decoration:line-through;text-decoration-color:var(--teal)}
+.cta .cl{margin:0 0 8px}
+.cta .clist{margin-bottom:20px;color:color-mix(in srgb,var(--bg) 85%,transparent)}
 </style>
 </head>
+
 <body>
 <nav class="sitenav">
   <a href="/" class="logo">Trace</a>
@@ -142,7 +196,6 @@ html[lang=ru] .sitenav .en,html:not([lang=ru]) .sitenav .ru{display:none}
   </div>
 </nav>
 <div class="wrap">
-  <small id="sub" hidden></small>
   <div class="count" id="count" style="text-align:right;margin-top:14px"></div>
 
   <section id="intro">
@@ -155,15 +208,58 @@ html[lang=ru] .sitenav .en,html:not([lang=ru]) .sitenav .ru{display:none}
     <h1 id="h1"></h1>
     <p class="lead" id="lead"></p>
     <div class="facts" id="facts"></div>
-    <div class="row"><button class="btn" id="start"></button></div>
+    <div class="row"><button class="btn" id="start"></button><button class="link" id="lastlink" hidden></button></div>
+
+    <div class="block">
+      <h2 id="famH"></h2>
+      <ul class="fam" id="fam"></ul>
+      <p class="famp" id="famP"></p>
+    </div>
+
+    <div class="block">
+      <h2 id="getH"></h2>
+      <ol class="get" id="get"></ol>
+    </div>
+
+    <div class="block why">
+      <h2 id="whyH"></h2>
+      <div id="whyP"></div>
+    </div>
+
+    <div class="block final">
+      <p class="tip" id="tip"></p>
+      <button class="btn" id="start2"></button>
+    </div>
   </section>
 
   <section id="quiz" hidden>
     <div class="prog"><span id="bar"></span></div>
-    <div class="qlabel" id="qlabel"></div>
-    <div class="q" id="q" aria-live="polite"></div>
-    <div class="opts" id="opts" role="group"></div>
+    <div id="ask">
+      <div class="qlabel"><span id="qlabel"></span> · <span id="qhint"></span></div>
+      <div class="q" id="q" aria-live="polite"></div>
+      <div class="opts" id="opts" role="group"></div>
+    </div>
+    <div class="pausecard" id="pause" hidden aria-live="polite"></div>
     <div class="nav"><button class="link" id="back"></button><span></span></div>
+  </section>
+
+  <section id="gate" hidden>
+    <div class="fig small" aria-hidden="true">
+      <svg viewBox="0 0 700 120" preserveAspectRatio="xMidYMid meet"><path class="trace draw" pathLength="1" d="M10 80 C 120 80, 200 70, 280 70 C 340 70, 360 30, 390 30 C 430 30, 430 95, 395 98 C 360 100, 355 50, 395 48 C 440 46, 470 60, 690 50"/></svg>
+    </div>
+    <h1 id="gateH"></h1>
+    <p class="lead" id="gateP"></p>
+    <form id="gform" novalidate>
+      <label class="fld"><span id="lname"></span><input id="fname" name="name" autocomplete="name" required maxlength="100"></label>
+      <label class="fld"><span id="lemail"></span><input id="femail" name="email" type="email" autocomplete="email" required maxlength="200"></label>
+      <label class="fld"><span id="lbiz"></span><input id="fbiz" name="business" autocomplete="organization" maxlength="150"></label>
+      <label class="fld"><span id="lone"></span><textarea id="fone" name="oneThing" rows="3" maxlength="800"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input id="fweb" name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="chk"><input type="checkbox" id="fmkt"><span id="lmkt"></span></label>
+      <p class="gerr" id="gerr" role="alert"></p>
+      <button class="btn" id="gbtn" type="submit"></button>
+      <p class="gnote" id="gnote"></p>
+    </form>
   </section>
 
   <section id="result" hidden></section>
@@ -173,267 +269,527 @@ html[lang=ru] .sitenav .en,html:not([lang=ru]) .sitenav .ru{display:none}
 
 <script>
 {
-const UI = {
- en:{sub:"Marina Murray · Business &amp; Marketing",
-  h1:"Where is your business <i>stuck</i>?",
-  lead:"Every business gets stuck somewhere. The hard part is seeing where. Answer 18 honest statements and you'll see the knot that's holding you back, what it's costing you, and your first move to untie it.",
-  facts:"<span><b>5 minutes</b></span><span><b>18 statements</b></span><span><b>Free</b>, with an instant result</span>",
-  start:"Start the diagnostic", back:"Back",
-  qlabel:(n,t)=>`Statement ${n} of ${t} · How true is this for your business?`,
-  group:"How true is this for your business?",
-  opts:["Not us at all","Now and then","Often","That's exactly us"],
-  foot:"A first look, not a verdict. The real picture comes from a conversation. © Trace · marinamurray.com",
-  yours:"Your result", stuckAt:"Your business is stuck at",
-  flowH:"Nothing is badly <i>stuck</i>.", flowAha:"You're not stuck. You're ready to accelerate.",
-  flowMean:"What this means",
-  flowP1:"None of the six areas is holding you back hard. That's a strong position, and a rare one. The risk now is drifting: growing a little each year when the business could grow a lot.",
-  flowP2:(a,n)=>`Your tightest spot is ${a}, at ${n}%. That's where the next gain is hiding.`,
-  flowFirst:"Write down where you want the business to be in three years, in numbers. Then ask: what would have to be true for that to happen? The gap between the two is your plan.",
-  flowSvc:[["12-month plan","Goals, priorities, budget and a month-by-month calendar","from £600"],["Strategy session","Two hours on one decision, with written next steps","£200"]],
-  going:"What's really going on", cost:"What it's costing you", knots:"Knots rarely come alone",
-  second:(l,n,name,aha)=>`Your second tightest spot is <b>${l}</b> (${n}%), the pattern I call ${name}. ${aha} The two tend to feed each other, so untying the first usually loosens the second.`,
-  moving:"What's already moving:", first:"Your first move this week", method:"How the TRACE method would untie it", help:"Where I can help",
-  map:"Your movement map: how tight is each knot?", mapNote:"Higher means more stuck. Based on your 18 answers.",
-  ctaH:"Want to see the full picture?",
-  ctaP:"This diagnostic shows where to look. A Clarity Session shows what to do. Before we meet, I study your business and your answers. You leave with a written strategy on the thing that matters most right now.",
-  book:"Book a Clarity Session · £150", copyBtn:"Copy my results for Marina", addr:"Or send your results to marina@marinamurray.com",
-  copied:"Copied. Paste it into an email to marina@marinamurray.com", noCopy:"Copying isn't available here. Please write to marina@marinamurray.com",
-  shareH:"Know a business owner who feels stuck?", shareP:"Send them this diagnostic. Five minutes might show them what a year of busy hasn't.",
-  shareBtn:"Copy a message to share", again:"Take it again", shared:"Copied. Paste it into a message to a friend.",
-  shareMsg:"I just took a 5-minute diagnostic that shows where your business is stuck. Surprisingly useful. Try it: marinamurray.com/diagnostic",
-  sumHead:"My TRACE diagnostic result", sumStuck:"Stuck at", sumFlow:"Nothing badly stuck, ready to accelerate", sumEnd:"I'd like to talk about a Clarity Session.",
-  steps:["Find","Rethink","Do","Measure","Move forward"]},
- ru:{sub:"Марина Маррей · бизнес и маркетинг",
-  h1:"Где <i>застрял</i> ваш бизнес?",
-  lead:"Любой бизнес где-то застревает. Сложнее всего увидеть, где именно. Ответьте честно на 18 утверждений, и вы увидите узел, который вас держит, во что он вам обходится и первый шаг, чтобы его развязать.",
-  facts:"<span><b>5 минут</b></span><span><b>18 утверждений</b></span><span><b>Бесплатно</b>, результат сразу</span>",
-  start:"Пройти диагностику", back:"Назад",
-  qlabel:(n,t)=>`Утверждение ${n} из ${t} · Насколько это про ваш бизнес?`,
-  group:"Насколько это про ваш бизнес?",
-  opts:["Совсем не про нас","Иногда","Часто","Это точно про нас"],
-  foot:"Это первый взгляд, а не приговор. Полная картина складывается в разговоре. © Trace · marinamurray.com",
-  yours:"Ваш результат", stuckAt:"Ваш бизнес застрял здесь:",
-  flowH:"Ничего серьёзно не <i>застряло</i>.", flowAha:"Вы не застряли. Вы готовы ускориться.",
-  flowMean:"Что это значит",
-  flowP1:"Ни одна из шести зон сильно вас не держит. Это сильная и редкая позиция. Риск сейчас в другом: расти понемногу каждый год, когда бизнес мог бы расти намного быстрее.",
-  flowP2:(a,n)=>`Самое тесное место у вас: ${a}, ${n}%. Именно там спрятан следующий рывок.`,
-  flowFirst:"Запишите в цифрах, где вы хотите видеть бизнес через три года. Потом спросите себя: что должно стать правдой, чтобы это случилось? Разница между двумя ответами и есть ваш план.",
-  flowSvc:[["План на 12 месяцев","Цели, приоритеты, бюджет и календарь по месяцам","от £600"],["Стратегическая сессия","Два часа над одним решением, следующие шаги письменно","£200"]],
-  going:"Что происходит на самом деле", cost:"Во что это обходится", knots:"Узлы редко бывают одни",
-  second:(l,n,name,aha)=>`Второе по тесноте место: <b>${l}</b> (${n}%), я называю это «${name}». ${aha} Эти два узла подпитывают друг друга, поэтому, развязав первый, вы обычно ослабляете и второй.`,
-  moving:"Что уже работает:", first:"Ваш первый шаг на этой неделе", method:"Как методика TRACE развяжет этот узел", help:"Чем я могу помочь",
-  map:"Ваша карта движения: насколько туго затянут каждый узел?", mapNote:"Чем выше процент, тем сильнее застревание. По вашим 18 ответам.",
-  ctaH:"Хотите увидеть полную картину?",
-  ctaP:"Диагностика показывает, куда смотреть. Clarity Session показывает, что делать. Перед встречей я изучаю ваш бизнес и ваши ответы. После встречи у вас на руках письменная стратегия по самому важному вопросу. Работаю на русском и английском.",
-  book:"Записаться на Clarity Session · £150", copyBtn:"Скопировать результат для Марины", addr:"Или отправьте результат на marina@marinamurray.com",
-  copied:"Скопировано. Вставьте в письмо на marina@marinamurray.com", noCopy:"Копирование здесь недоступно. Напишите, пожалуйста, на marina@marinamurray.com",
-  shareH:"Знаете владельца бизнеса, который застрял?", shareP:"Отправьте ему эту диагностику. Пять минут могут показать то, чего не показал целый год суеты.",
-  shareBtn:"Скопировать сообщение для друга", again:"Пройти ещё раз", shared:"Скопировано. Вставьте в сообщение другу.",
-  shareMsg:"Прошла пятиминутную диагностику, которая показывает, где застрял твой бизнес. Неожиданно полезно. Попробуй: marinamurray.com/diagnostic",
-  sumHead:"Мой результат диагностики TRACE", sumStuck:"Застрял здесь", sumFlow:"Ничего серьёзно не застряло, готов ускориться", sumEnd:"Хочу обсудить Clarity Session.",
-  steps:["находим","переосмысляем","делаем","замеряем","движемся вперёд"]}
-};
-
 const AREAS = {
  clarity:{
   en:{label:"Direction",name:"The Crossroads",aha:"You're not short of ideas. You're short of one clear road.",
-   going:"The business has energy, but it's spread across too many directions. Customers can't see clearly why you are the one to choose, because the business hasn't fully decided either. When everything is a priority, nothing moves.",
-   cost:"Effort that doesn't add up. Marketing that says a little about everything and convinces nobody. Good opportunities passed by because there's no clear filter for saying yes or no.",
-   first:"Write one sentence: who you're for, what you do for them, and why you rather than anyone else. Then read it to two customers and ask if it sounds like you. Their faces will tell you more than any report.",
+   signs:["Your website, your pitch and your social media each describe a slightly different business.","New ideas start with energy, then quietly get dropped.","Ask three people in the business 'why us?' and you'll get three answers."],
+   going:"The business has energy, but it's spread across too many roads. Customers can't see why you're the one to choose, because the business hasn't fully decided either. When everything is a priority, nothing moves.",
+   cost:"Effort that doesn't add up. Marketing that says a little about everything and convinces nobody. Good opportunities missed, and bad ones taken, because there's no clear filter for yes and no.",
+   first:"Write one sentence: who you're for, what you do for them, and why you rather than anyone else. Read it to two customers and ask if it sounds like you. Their faces will tell you more than any report.",
+   ask:"If we could only be known for one thing, what would it be?",
+   plan:["List everything the business offers. Mark each one: makes money, takes time, or both.","Pause one thing that takes time but doesn't pay. Finish your one-sentence 'why us'.","Put that sentence at the top of your website, your profiles and your email signature.","Look at this month's enquiries. Are they clearer, a better fit? Keep what worked, sharpen the rest."],
    path:["Find where the energy leaks: which directions, offers and ideas pull against each other.","Choose one road. Sharpen who you're for and why you're different.","Turn it into a 90-day plan everyone in the business can follow.","Check after the first month: is the new focus bringing the right customers?","With one clear road, the noise falls away. Then we choose the next direction to grow."],
+   session:["Which of your directions actually makes money, and which only takes time.","Who your best customers are, and what they really buy from you.","One sentence that says why you, tested against your competitors."],
    svc:[["Strategy session","Two hours on one decision, with written next steps","£200"],["Brand positioning","Who you're for, why you're different, how to say it","from £300"],["90-day plan","Channels, messages and budget for the next three months","from £300"]],
    strong:"You know where you're going. That's rarer than you think."},
   ru:{label:"Направление",name:"Перепутье",aha:"У вас нет недостатка в идеях. У вас нет одной ясной дороги.",
-   going:"В бизнесе много энергии, но она разбегается в слишком много сторон. Клиенты не видят ясно, почему выбрать нужно именно вас, потому что бизнес и сам до конца этого не решил. Когда всё приоритет, ничего не движется.",
-   cost:"Усилия, которые не складываются в результат. Маркетинг, который говорит понемногу обо всём и никого не убеждает. Хорошие возможности, упущенные потому, что нет ясного фильтра для «да» и «нет».",
+   signs:["Сайт, презентация и соцсети описывают немного разные бизнесы.","Новые идеи стартуют с огнём, а потом тихо забываются.","Спросите трёх человек в бизнесе «почему мы?», и услышите три разных ответа."],
+   going:"В бизнесе много энергии, но она разбегается по слишком многим дорогам. Клиенты не видят, почему выбрать нужно именно вас, потому что бизнес и сам до конца этого не решил. Когда всё приоритет, ничего не движется.",
+   cost:"Усилия, которые не складываются в результат. Маркетинг, который говорит понемногу обо всём и никого не убеждает. Хорошие возможности упущены, а плохие взяты, потому что нет ясного фильтра для «да» и «нет».",
    first:"Напишите одно предложение: для кого вы, что вы для них делаете и почему именно вы. Прочитайте его двум клиентам и спросите, похоже ли это на вас. Их лица скажут больше любого отчёта.",
+   ask:"Если бы нас могли знать только за одно, что бы это было?",
+   plan:["Выпишите всё, что предлагает бизнес. Отметьте каждое: приносит деньги, отнимает время или и то и другое.","Поставьте на паузу одно направление, которое отнимает время, но не платит. Допишите своё «почему мы» в одно предложение.","Поставьте это предложение первой строкой на сайт, в профили и в подпись письма.","Посмотрите на заявки этого месяца. Стали ли они яснее, точнее? Оставьте то, что сработало, остальное доточите."],
    path:["Находим, где утекает энергия: какие направления, предложения и идеи тянут в разные стороны.","Выбираем одну дорогу. Уточняем, для кого вы и чем отличаетесь.","Превращаем это в план на 90 дней, понятный всем в бизнесе.","Через месяц проверяем: приводит ли новый фокус нужных клиентов?","С одной ясной дорогой лишний шум уходит. А затем выбираем следующее направление роста."],
+   session:["Какие ваши направления на самом деле приносят деньги, а какие только отнимают время.","Кто ваши лучшие клиенты и что они на самом деле у вас покупают.","Одно предложение «почему вы», проверенное против конкурентов."],
    svc:[["Стратегическая сессия","Два часа над одним решением, следующие шаги письменно","£200"],["Позиционирование бренда","Для кого вы, чем отличаетесь и как об этом говорить","от £300"],["План на 90 дней","Каналы, сообщения и бюджет на три месяца","от £300"]],
    strong:"Вы знаете, куда идёте. Это встречается реже, чем кажется."}},
  visibility:{
   en:{label:"Visibility",name:"The Hidden Gem",aha:"Your business is better than it looks from the outside.",
-   going:"The people who find you tend to stay. The problem is that too few find you in the first place. Word of mouth built the business, but word of mouth has a ceiling, and you may be close to it.",
+   signs:["New customers say 'I wish I'd found you sooner'.","Almost all new work comes from people who already know you.","Your Google profile, photos or website haven't been touched in months."],
+   going:"People who find you tend to stay. Too few find you in the first place. Word of mouth built the business. But word of mouth has a ceiling, and you may be close to it.",
    cost:"Customers who would love you are buying from a competitor who is simply easier to find. Every month you stay hidden, someone else takes your place in their search results.",
-   first:"Search for what you do, plus your town, on your phone. Note where you appear and who comes first. Then look at your Google Business Profile with a stranger's eyes: are the photos, hours and services telling the truth about how good you are?",
+   first:"Search for what you do, plus your town, on your phone. Note where you appear and who comes first. Then look at your Google Business Profile with a stranger's eyes: do the photos, hours and services tell the truth about how good you are?",
+   ask:"If a customer searched for us today, would what they find make them choose us?",
+   plan:["Claim or refresh your Google Business Profile: new photos, correct hours, services in your customers' words.","Ask five happy customers for a review. Send each one the direct link, so it takes them a minute.","Write down five phrases a customer would type to find you. Make sure each one appears on your website.","Search those phrases again on your phone. Note where you've moved. Make it a monthly check."],
    path:["See exactly where you show up, and where you don't, compared with competitors.","Decide what you want to be found for, in words your customers actually use.","Fix the foundations: Google profile, reviews, a website that is easy to find.","Measure calls, enquiries and searches each month.","Keep being found with a simple routine, then reach your next audience."],
+   session:["Where you appear in search, maps and social, next to your three closest competitors.","The words your customers actually use when they look for what you do.","The two or three fixes that would bring new enquiries fastest."],
    svc:[["Get Found Bundle","Google Analytics, Google Business Profile and Trustpilot set up together","£300"],["Local SEO audit","Where you rank locally, why, and a clear action plan","from £300"],["Website packages","From a one-page site to a full online shop","from £500"]],
    strong:"People can find you. Half the battle is already won."},
   ru:{label:"Видимость",name:"Скрытое сокровище",aha:"Ваш бизнес лучше, чем выглядит со стороны.",
-   going:"Те, кто вас находит, обычно остаются. Проблема в том, что находят вас слишком немногие. Бизнес вырос на сарафанном радио, но у сарафанного радио есть потолок, и вы, возможно, уже близко к нему.",
+   signs:["Новые клиенты говорят: «Жаль, что я не нашёл вас раньше».","Почти вся новая работа приходит от тех, кто вас уже знает.","Профиль в Google, фото или сайт не обновлялись месяцами."],
+   going:"Те, кто вас находит, обычно остаются. Но находят вас слишком немногие. Бизнес вырос на сарафанном радио. Только у сарафанного радио есть потолок, и вы, возможно, уже близко к нему.",
    cost:"Клиенты, которые полюбили бы вас, покупают у конкурента, которого просто легче найти. Каждый месяц, пока вы невидимы, кто-то другой занимает ваше место в их поиске.",
    first:"Найдите в телефоне то, что вы делаете, плюс название вашего города. Посмотрите, где вы и кто стоит первым. Затем откройте свой профиль в Google глазами незнакомца: говорят ли фото, часы работы и услуги правду о том, насколько вы хороши?",
+   ask:"Если клиент ищет нас сегодня, заставит ли его то, что он найдёт, выбрать нас?",
+   plan:["Заявите права на профиль в Google или обновите его: новые фото, точные часы, услуги словами клиентов.","Попросите пятерых довольных клиентов оставить отзыв. Пришлите каждому прямую ссылку, чтобы это заняло минуту.","Запишите пять фраз, которые клиент наберёт, чтобы найти вас. Проверьте, что каждая есть на сайте.","Снова поищите эти фразы в телефоне. Отметьте, куда вы сдвинулись. Пусть это станет ежемесячной проверкой."],
    path:["Смотрим, где именно вы появляетесь, а где нет, в сравнении с конкурентами.","Решаем, по каким словам вас должны находить, словами самих клиентов.","Чиним фундамент: профиль в Google, отзывы, сайт, который легко найти.","Каждый месяц замеряем звонки, заявки и поиск.","Простой ритм, чтобы вас продолжали находить, и следующий шаг: новая аудитория."],
+   session:["Где вы в поиске, на картах и в соцсетях рядом с тремя ближайшими конкурентами.","Какими словами клиенты на самом деле ищут то, что вы делаете.","Две-три правки, которые быстрее всего принесут новые заявки."],
    svc:[["Пакет Get Found","Google Analytics, профиль в Google и Trustpilot под ключ","£300"],["Аудит локального SEO","Где вы в местном поиске, почему и что делать","от £300"],["Пакеты сайтов","От одностраничника до полноценного интернет-магазина","от £500"]],
    strong:"Вас могут найти. Половина дела уже сделана."}},
  conversion:{
   en:{label:"Conversion",name:"The Leaky Bucket",aha:"People are coming. They're just not staying long enough to say yes.",
+   signs:["Visitors look, then leave without a word.","Enquiries go quiet after you send the price.","You explain your value brilliantly in person, and poorly on the page."],
    going:"Interest is there: visits, enquiries, people asking for prices. Somewhere between first look and decision, they slip away. Usually it's not one big problem but several small ones: an unclear message, a confusing step, a price without a reason.",
    cost:"You're paying, in time or money, to bring people in, and losing most of them at the door. Fixing the leak is almost always cheaper than finding more traffic.",
-   first:"Ask a friend who doesn't know your business to try to buy from you or book you, using only your website, while you watch silently. Write down every moment they hesitate. That list is your to-do list.",
+   first:"Ask a friend who doesn't know your business to buy from you or book you, using only your website, while you watch in silence. Write down every moment they hesitate. That list is your to-do list.",
+   ask:"What does a customer need to believe before they pay us, and where do we prove it?",
+   plan:["Watch a stranger try to buy or book using only your website. List every hesitation.","Fix the top three: one clear button, fewer form fields, a phone number that's easy to tap.","Next to every price, add the reason: what's included, what result, what proof.","Follow up every quiet enquiry within 48 hours with one helpful question. Count the replies."],
    path:["Follow the customer's path step by step and find where people drop off.","Rethink the message: what they need to hear, and in what order, to trust you.","Fix the leaks: clearer pages, simpler forms, stronger calls to action.","Track enquiries and sales weekly and keep the changes that work.","With the leaks fixed, every new visitor counts. Now we grow the flow."],
+   session:["The exact step where people drop off, and why.","Whether your price is the problem, or the way it's presented.","What your website needs to say first, second and third."],
    svc:[["Website audit","Speed, mobile, SEO and conversion review, with a fix list","from £200"],["Conversion fixes","Clear calls to action, simpler forms, trust signals","from £200"],["Online shop audit","Product pages, checkout, pricing and traffic reviewed","from £300"]],
    strong:"When people come, they buy. Your offer is doing its job."},
   ru:{label:"Конверсия",name:"Дырявое ведро",aha:"Люди приходят. Просто не остаются достаточно долго, чтобы сказать «да».",
+   signs:["Посетители смотрят и уходят молча.","Заявки замолкают, как только вы называете цену.","Вживую вы блестяще объясняете свою ценность, а на сайте нет."],
    going:"Интерес есть: посещения, заявки, вопросы о цене. Но где-то между первым взглядом и решением люди ускользают. Обычно дело не в одной большой проблеме, а в нескольких мелких: неясное сообщение, запутанный шаг, цена без объяснения.",
    cost:"Вы платите временем или деньгами, чтобы привести людей, и теряете большинство на пороге. Залатать дыру почти всегда дешевле, чем искать новый трафик.",
    first:"Попросите знакомого, который не знает ваш бизнес, купить у вас или записаться, используя только сайт. Молча наблюдайте. Запишите каждый момент, когда он сомневается. Этот список и есть ваш план работ.",
+   ask:"Во что клиент должен поверить, прежде чем заплатить нам, и где мы это доказываем?",
+   plan:["Посмотрите, как незнакомый человек пытается купить или записаться только через сайт. Запишите каждое сомнение.","Исправьте три главных: одна ясная кнопка, меньше полей в форме, телефон, на который легко нажать.","Рядом с каждой ценой добавьте причину: что входит, какой результат, какое доказательство.","На каждую замолчавшую заявку отвечайте в течение 48 часов одним полезным вопросом. Считайте ответы."],
    path:["Проходим путь клиента шаг за шагом и находим, где люди уходят.","Переосмысляем сообщение: что им нужно услышать и в каком порядке, чтобы вам поверить.","Латаем дыры: понятные страницы, простые формы, сильные призывы к действию.","Каждую неделю следим за заявками и продажами, оставляем то, что работает.","Когда дыры залатаны, каждый новый посетитель на счету. Теперь наращиваем поток."],
+   session:["Точный шаг, на котором люди уходят, и почему.","Проблема в самой цене или в том, как она подана.","Что ваш сайт должен сказать первым, вторым и третьим."],
    svc:[["Аудит сайта","Скорость, мобильная версия, SEO и конверсия, список правок","от £200"],["Улучшение конверсии","Ясные призывы, простые формы, сигналы доверия","от £200"],["Аудит интернет-магазина","Карточки товаров, корзина, цены и трафик","от £300"]],
    strong:"Когда люди приходят, они покупают. Ваше предложение работает."}},
  loyalty:{
-  en:{label:"Loyalty",name:"The Revolving Door",aha:"You're working hard to win customers, then letting them walk away.",
-   going:"Each sale feels like starting from zero. Customers come, buy and disappear, not because they were unhappy, but because nobody gave them a reason to come back. The business is running to stand still.",
+  en:{label:"Loyalty",name:"The Revolving Door",aha:"You work hard to win customers, then let them walk away.",
+   signs:["Every month starts from zero.","After the sale, you don't hear from customers, and they don't hear from you.","You couldn't name your best customers without checking."],
+   going:"Each sale feels like starting from zero. Customers come, buy and disappear. Not because they were unhappy, but because nobody gave them a reason to come back. The business is running to stand still.",
    cost:"Winning a new customer costs several times more than keeping one. Every customer who drifts away takes their next purchases, and their recommendations, with them.",
    first:"List your ten best customers from the last two years. How many have bought again? Send the ones who haven't a short, personal message this week. Not an offer, just a hello. See who replies.",
+   ask:"What reason does a happy customer have to come back to us, and do they know it?",
+   plan:["List your customers from the last two years. Mark who has bought again.","Send ten customers who haven't a short, personal hello. No offer.","Write one after-purchase email: thank you, one tip to get more from what they bought, an invitation back.","Count repeat orders and replies. Then make the after-purchase email send automatically."],
    path:["Find out who comes back, who doesn't, and why.","Reframe customers as relationships, not transactions: what happens after the sale?","Set up welcome and after-purchase emails and a simple reason to return.","Measure repeat purchases and refine the messages.","Staying in touch runs smoothly. Loyal customers become your best source of new ones."],
+   session:["Who comes back, who doesn't, and what separates them.","What happens after the sale, step by step, and where the silence starts.","A simple way to stay in touch that doesn't eat your evenings."],
    svc:[["Repeat Customer Bundle","Newsletter launch plus welcome and after-purchase emails","£300"],["Customer segmentation","Lists split by what people bought and when","from £120"],["Monthly newsletter","Written, designed and sent for you","£90 / email"]],
    strong:"Your customers come back. That loyalty is a real asset."},
   ru:{label:"Лояльность",name:"Вращающаяся дверь",aha:"Вы много сил тратите, чтобы завоевать клиента, а потом отпускаете его.",
+   signs:["Каждый месяц начинается с нуля.","После продажи клиенты молчат, и вы им тоже не пишете.","Вы не назовёте лучших клиентов, не заглянув в записи."],
    going:"Каждая продажа как с чистого листа. Клиенты приходят, покупают и исчезают. Не потому, что недовольны, а потому, что никто не дал им повода вернуться. Бизнес бежит, чтобы оставаться на месте.",
    cost:"Новый клиент стоит в несколько раз дороже, чем удержание старого. Каждый ушедший клиент уносит с собой свои следующие покупки и свои рекомендации.",
    first:"Выпишите десять лучших клиентов за последние два года. Сколько из них купили снова? Тем, кто не вернулся, напишите на этой неделе короткое личное сообщение. Не предложение, просто привет. Посмотрите, кто ответит.",
+   ask:"Какой повод вернуться есть у довольного клиента, и знает ли он о нём?",
+   plan:["Выпишите клиентов за последние два года. Отметьте, кто купил повторно.","Десяти клиентам, которые не вернулись, отправьте короткий личный привет. Без предложений.","Напишите одно письмо после покупки: спасибо, один совет, как получить больше от покупки, приглашение вернуться.","Посчитайте повторные заказы и ответы. Затем настройте, чтобы письмо после покупки уходило автоматически."],
    path:["Выясняем, кто возвращается, кто нет и почему.","Смотрим на клиентов как на отношения, а не сделки: что происходит после покупки?","Настраиваем приветственные письма, письма после покупки и простой повод вернуться.","Замеряем повторные покупки и дорабатываем сообщения.","Связь с клиентами идёт легко. Лояльные клиенты становятся лучшим источником новых."],
+   session:["Кто возвращается, кто нет и что их отличает.","Что происходит после продажи, шаг за шагом, и где начинается тишина.","Простой способ оставаться на связи, который не съедает ваши вечера."],
    svc:[["Пакет Repeat Customer","Запуск рассылки, приветственные письма и письма после покупки","£300"],["Сегментация клиентов","Списки по тому, что и когда люди купили","от £120"],["Ежемесячная рассылка","Пишу, оформляю и отправляю за вас","£90 / письмо"]],
    strong:"Ваши клиенты возвращаются. Эта лояльность настоящий капитал."}},
  guesswork:{
   en:{label:"Measurement",name:"The Fog",aha:"You're steering the business with your eyes half closed.",
+   signs:["Some marketing gets renewed every year without anyone knowing what it brings.","Decisions are made on gut feeling, or by whoever argues loudest.","You find out a month went badly when the money has already gone."],
    going:"Things happen: posts, ads, flyers, a new website. Some of it works. You just can't say which part. So decisions rest on gut feeling, and the loudest idea in the room usually wins.",
    cost:"Money keeps going into things that don't work, and the things that do never get the push they deserve. Without numbers, every decision feels like a gamble.",
    first:"For the next twenty enquiries or sales, ask one question: 'How did you hear about us?' Write every answer down. In a month you'll have the clearest marketing report your business has ever had.",
+   ask:"Which three numbers would tell me, every month, whether the business is on track?",
+   plan:["Ask every new enquiry: 'How did you hear about us?' Write each answer down.","List everything you spend on marketing each month, with the cost next to it.","Check that free Google Analytics and Search Console are running on your website. If not, set them up.","Put four numbers on one page: enquiries, sales, top source, cost per customer. Pause one spend that brought nothing."],
    path:["Find out what is really bringing customers in today.","Decide which few numbers actually matter for your business.","Set up simple tracking: Analytics, calls, forms, sales sources.","Review one page of numbers each month and act on it.","The fog lifts. With facts in hand, we put more behind what works and grow it."],
+   session:["What is really bringing your customers in today.","Where your marketing money goes, and what comes back.","The handful of numbers worth watching, and how to see them in five minutes a month."],
    svc:[["Google Analytics set-up","GA4, Tag Manager and Search Console, calls and sales tracked","£150"],["Marketing and business audit","What you do, what works, what holds you back","from £500"],["Monthly report","One page, plain English: what worked and what's next","£100 / month"]],
    strong:"You know what works. That makes every pound go further."},
   ru:{label:"Измерение",name:"Туман",aha:"Вы ведёте бизнес с полузакрытыми глазами.",
+   signs:["Часть рекламы продлевается каждый год, и никто не знает, что она приносит.","Решения принимаются на ощущениях или тем, кто громче спорит.","Что месяц был плохим, вы узнаёте, когда деньги уже ушли."],
    going:"Что-то происходит: посты, реклама, листовки, новый сайт. Что-то из этого работает. Вы просто не можете сказать, что именно. Поэтому решения принимаются на ощущениях, и обычно побеждает самая громкая идея.",
    cost:"Деньги продолжают уходить в то, что не работает, а то, что работает, так и не получает должной поддержки. Без цифр каждое решение похоже на лотерею.",
    first:"Следующие двадцать заявок или продаж задавайте один вопрос: «Как вы о нас узнали?» Записывайте каждый ответ. Через месяц у вас будет самый ясный маркетинговый отчёт за всю историю бизнеса.",
+   ask:"Какие три цифры каждый месяц говорили бы мне, что бизнес идёт по курсу?",
+   plan:["Каждую новую заявку спрашивайте: «Как вы о нас узнали?» Записывайте каждый ответ.","Выпишите все ежемесячные расходы на маркетинг, рядом стоимость.","Проверьте, что на сайте работают бесплатные Google Analytics и Search Console. Если нет, подключите.","Сведите четыре цифры на одну страницу: заявки, продажи, главный источник, стоимость клиента. Остановите одну трату, которая ничего не принесла."],
    path:["Выясняем, что на самом деле приводит клиентов сегодня.","Решаем, какие несколько цифр действительно важны для вашего бизнеса.","Настраиваем простое отслеживание: Analytics, звонки, формы, источники продаж.","Раз в месяц смотрим одну страницу цифр и действуем.","Туман рассеивается. Опираясь на факты, вкладываем больше в то, что работает, и растём."],
+   session:["Что на самом деле приводит ваших клиентов сегодня.","Куда уходят деньги на маркетинг и что возвращается.","Несколько цифр, за которыми стоит следить, и как видеть их за пять минут в месяц."],
    svc:[["Настройка Google Analytics","GA4, Tag Manager и Search Console, отслеживание звонков и продаж","£150"],["Аудит маркетинга и бизнеса","Что вы делаете, что работает, что тормозит","от £500"],["Ежемесячный отчёт","Одна страница простым языком: что сработало и что дальше","£100 / мес."]],
    strong:"Вы знаете, что работает. Поэтому каждый фунт работает сильнее."}},
  capacity:{
   en:{label:"Capacity",name:"The Juggler",aha:"The business can only move as fast as you can, and you're already running.",
+   signs:["Marketing comes in bursts, then stops when you get busy.","Holidays feel like a risk.","The important work on the business keeps moving to next month."],
    going:"You are the engine, the steering wheel and the brakes. Marketing happens in the gaps between everything else, which means it happens in bursts and then stops. The business isn't short of potential. It's short of you.",
    cost:"Growth that stalls every time you're busy, tired or away. And the quiet cost: the work on the business that would change everything keeps getting pushed to next month.",
    first:"For one week, note every task you do that someone else could do with a little guidance. Mark the one that drains you most. That's the first thing to hand over, to a person, a tool or a partner.",
+   ask:"What would I work on if I had one free day a week?",
+   plan:["Track your week in 30-minute blocks. Mark what only you can do.","Pick the task that drains you most and that someone or something else could do. Hand it over or automate it.","Block two hours a week in your diary to work on the business. Treat it like a client meeting.","Batch a month of marketing in one sitting and schedule it. Notice what kept moving while you were busy."],
    path:["See where your hours really go and what only you can do.","Decide what marketing the business truly needs, and drop the rest.","Hand over the doing: a monthly rhythm someone else carries.","Check each month that things keep moving when you're busy.","The clutter is gone and your time is yours again. We spend it on the next stage of growth."],
+   session:["Where your hours really go, and which ones only you can do.","Which marketing the business truly needs, and what can go.","What to hand over first, and to whom."],
    svc:[["Monthly Support","Monthly call, small adjustments, a detailed analytics report and a plan for the month","£200 / month"],["Marketing Partner","Adds social media (8 posts a month), Google profile management and replies to reviews","£500 / month"],["Social media set-up","Profiles, style and content plan, built so it runs simply","from £500"]],
    strong:"You have room to breathe. Use it to work on the business."},
   ru:{label:"Ресурс",name:"Жонглёр",aha:"Бизнес может двигаться только с вашей скоростью, а вы уже бежите.",
+   signs:["Маркетинг идёт рывками и замирает, как только вы заняты.","Отпуск кажется риском.","Важная работа над бизнесом снова переезжает на следующий месяц."],
    going:"Вы и двигатель, и руль, и тормоза. Маркетинг случается в промежутках между всем остальным, а значит, рывками, а потом останавливается. Бизнесу не хватает не потенциала. Ему не хватает вас.",
    cost:"Рост, который замирает каждый раз, когда вы заняты, устали или в отъезде. И тихая цена: работа над бизнесом, которая изменила бы всё, снова откладывается на следующий месяц.",
    first:"Неделю записывайте каждую задачу, которую кто-то другой мог бы делать после небольшого объяснения. Отметьте ту, что выматывает больше всего. Её и передайте первой: человеку, сервису или партнёру.",
+   ask:"Над чем бы я работал(а), будь у меня один свободный день в неделю?",
+   plan:["Запишите свою неделю блоками по 30 минут. Отметьте то, что можете делать только вы.","Выберите задачу, которая выматывает сильнее всего и которую может делать кто-то или что-то другое. Передайте или автоматизируйте её.","Заблокируйте в календаре два часа в неделю на работу над бизнесом. Относитесь к ним как к встрече с клиентом.","Подготовьте маркетинг на месяц за один присест и поставьте в расписание. Заметьте, что продолжало двигаться, пока вы были заняты."],
    path:["Смотрим, куда на самом деле уходят ваши часы и что можете делать только вы.","Решаем, какой маркетинг бизнесу действительно нужен, а от остального отказываемся.","Передаём исполнение: ежемесячный ритм, который ведёт кто-то другой.","Каждый месяц проверяем, что дело движется, даже когда вы заняты.","Лишнее убрано, ваше время снова ваше. Тратим его на следующий этап роста."],
+   session:["Куда на самом деле уходят ваши часы и какие из них можете прожить только вы.","Какой маркетинг бизнесу действительно нужен, а что можно убрать.","Что передать первым и кому."],
    svc:[["Ежемесячное сопровождение","Созвон, небольшие корректировки, развёрнутый отчёт по аналитике и план на месяц","£200 / мес."],["Маркетинговый партнёр","Плюс ведение соцсетей (8 публикаций в месяц), профиля в Google и ответы на отзывы","£500 / мес."],["Запуск соцсетей","Профили, стиль и контент-план, чтобы вести их было просто","от £500"]],
-   strong:"У вас есть пространство для манёвра. Используйте его для работы над бизнесом."}}
+   strong:"У вас есть пространство для манёвра. Используйте его для работы над бизнесом."}},
+ flowing:{
+  en:{label:"",name:"Nothing is badly stuck",aha:"You're not stuck. You're ready to accelerate.",
+   going:"None of the six areas is holding you back hard. That's a strong position, and a rare one. The risk now isn't a knot. It's drift: growing a little each year when the business could grow a lot.",
+   first:"Write down where you want the business to be in three years, in numbers. Then ask: what would have to be true for that to happen? The gap between the two is your plan.",
+   ask:"Where do we want the business to be in three years, in numbers?",
+   plan:["Write your three-year target in numbers: revenue, customers, team.","Work back: what has to be true in one year? In 90 days?","Pick the tightest area on your map and set one goal for it this quarter.","Review: are you on track? Make this check a monthly ritual."],
+   session:["Where the next real gain is hiding.","A three-year target, and the plan behind it.","What to protect while you grow."],
+   svc:[["12-month plan","Goals, priorities, budget and a month-by-month calendar","from £600"],["Strategy session","Two hours on one decision, with written next steps","£200"]]},
+  ru:{label:"",name:"Ничего серьёзно не застряло",aha:"Вы не застряли. Вы готовы ускориться.",
+   going:"Ни одна из шести зон сильно вас не держит. Это сильная и редкая позиция. Риск сейчас не в узле, а в дрейфе: расти понемногу каждый год, когда бизнес мог бы расти намного быстрее.",
+   first:"Запишите в цифрах, где вы хотите видеть бизнес через три года. Потом спросите себя: что должно стать правдой, чтобы это случилось? Разница между двумя ответами и есть ваш план.",
+   ask:"Где мы хотим видеть бизнес через три года, в цифрах?",
+   plan:["Запишите цель на три года в цифрах: выручка, клиенты, команда.","Отмотайте назад: что должно быть правдой через год? Через 90 дней?","Возьмите самую тесную зону на вашей карте и поставьте ей одну цель на квартал.","Сверьтесь: идёте ли вы по курсу? Сделайте эту проверку ежемесячным ритуалом."],
+   session:["Где спрятан следующий настоящий рывок.","Цель на три года и план за ней.","Что важно сберечь, пока вы растёте."],
+   svc:[["План на 12 месяцев","Цели, приоритеты, бюджет и календарь по месяцам","от £600"],["Стратегическая сессия","Два часа над одним решением, следующие шаги письменно","£200"]]}}
 };
 
+const PAIRS = {
+ "clarity|visibility":{en:"Without a clear message, there's nothing sharp to be found for. Fix the road first, then turn up the volume.",ru:"Без ясного сообщения вас не за что находить. Сначала дорога, потом громкость."},
+ "clarity|conversion":{en:"People arrive, and the business tells them three different stories. Confused visitors don't buy.",ru:"Люди приходят, а бизнес рассказывает им три разные истории. Запутанный посетитель не покупает."},
+ "clarity|loyalty":{en:"If customers can't say what you stand for, they can't recommend you or come back with a reason.",ru:"Если клиент не может сказать, за что вы стоите, ему не с чем вас рекомендовать и незачем возвращаться."},
+ "clarity|guesswork":{en:"No clear goal and no numbers: nothing to steer towards, and nothing to steer by.",ru:"Нет ясной цели и нет цифр: некуда рулить и не по чему."},
+ "clarity|capacity":{en:"With no clear priority, everything lands on your desk. Busy with everything, moving on nothing.",ru:"Без ясного приоритета всё падает на ваш стол. Заняты всем, а движения нет."},
+ "visibility|conversion":{en:"Few people find you, and most who do slip away. Fix the leak before paying for more traffic.",ru:"Находят вас немногие, и большинство из них ускользает. Сначала залатайте дыру, потом платите за трафик."},
+ "visibility|loyalty":{en:"Hard to find, easy to forget. The business relies on luck at both ends.",ru:"Трудно найти, легко забыть. Бизнес держится на удаче с обоих концов."},
+ "visibility|guesswork":{en:"You don't know where customers come from, so you can't tell where to be more visible.",ru:"Вы не знаете, откуда приходят клиенты, поэтому не видите, где стать заметнее."},
+ "visibility|capacity":{en:"Being found takes steady effort, and steady effort is exactly what you have no time for. It needs a rhythm that doesn't depend on you.",ru:"Чтобы вас находили, нужно регулярное усилие, а на него как раз нет времени. Нужен ритм, который не зависит от вас."},
+ "conversion|loyalty":{en:"Hard to win, easy to lose. Each customer costs too much and stays too briefly.",ru:"Трудно завоевать, легко потерять. Каждый клиент стоит слишком дорого и остаётся слишком ненадолго."},
+ "conversion|guesswork":{en:"You can't fix a leak you can't see. Measure where people drop off, then fix that one step.",ru:"Нельзя залатать дыру, которую не видно. Замерьте, где люди уходят, и чините именно этот шаг."},
+ "conversion|capacity":{en:"Enquiries slip away because nobody has time to follow them up properly.",ru:"Заявки ускользают, потому что ни у кого нет времени нормально по ним перезвонить."},
+ "loyalty|guesswork":{en:"You can't see who your best customers are, so you can't look after them.",ru:"Вы не видите, кто ваши лучшие клиенты, поэтому не можете о них позаботиться."},
+ "loyalty|capacity":{en:"Staying in touch is the first thing to drop when you're busy. And it's the cheapest growth you have.",ru:"Связь с клиентами первой выпадает, когда вы заняты. А это самый дешёвый рост из возможных."},
+ "guesswork|capacity":{en:"No time to look at the numbers, so time goes to the wrong things. A one-page monthly report breaks the loop.",ru:"Нет времени смотреть на цифры, поэтому время уходит не туда. Одна страница отчёта в месяц разрывает этот круг."}
+};
+
+/* [area, reversed (1 = agreeing means NOT stuck), EN, RU] */
 const Q = [
- ["clarity","If I'm honest, I couldn't say in one sentence why a customer should choose us over anyone else.","Если честно, я не смогу одним предложением сказать, почему клиенту стоит выбрать нас, а не кого-то другого."],
- ["visibility","Customers who find us love us. The trouble is, not enough people find us.","Клиенты, которые нас находят, нас любят. Беда в том, что находят нас слишком немногие."],
- ["conversion","People visit our website or shop, but few of them get in touch or buy.","Люди заходят на наш сайт или в магазин, но мало кто связывается с нами или покупает."],
- ["loyalty","We put more effort into finding new customers than keeping the ones we have.","Мы тратим больше сил на поиск новых клиентов, чем на удержание тех, что уже есть."],
- ["guesswork","I couldn't tell you which marketing brought in our last ten customers.","Я не смогу сказать, какой маркетинг привёл наших последних десять клиентов."],
- ["capacity","Marketing happens when I find time. Which means it rarely happens.","Маркетингом я занимаюсь, когда найду время. То есть редко."],
- ["clarity","We keep starting new ideas, but rarely see them through.","Мы постоянно начинаем новые идеи, но редко доводим их до конца."],
- ["visibility","When I search for what we do in our area, competitors appear before we do.","Когда я ищу в интернете то, что мы делаем, в нашем районе, конкуренты показываются раньше нас."],
- ["conversion","Enquiries come in, but many go quiet once they've seen the price.","Заявки приходят, но многие пропадают, когда узнают цену."],
- ["loyalty","Once someone has bought from us, we rarely stay in touch.","После покупки мы редко остаёмся на связи с клиентом."],
- ["guesswork","We spend on marketing because we feel we should, not because we know it works.","Мы тратим на маркетинг, потому что «так надо», а не потому, что знаем, что это работает."],
- ["capacity","If I stepped away for two weeks, things would start to slip.","Если я отойду от дел на две недели, всё начнёт буксовать."],
- ["clarity","I'm not sure what the next big step for the business should be.","Я не уверен(а), каким должен быть следующий большой шаг для бизнеса."],
- ["visibility","Almost all new business comes from word of mouth. I couldn't name another reliable source.","Почти все новые клиенты приходят по сарафанному радио. Другого надёжного источника я не назову."],
- ["conversion","Our website doesn't really show how good we are.","Наш сайт не показывает, насколько мы на самом деле хороши."],
- ["loyalty","I couldn't say which of our customers are the most valuable to us.","Я не смогу сказать, какие клиенты для нас самые ценные."],
- ["guesswork","Most decisions in the business are made on gut feeling.","Большинство решений в бизнесе принимается на интуиции."],
- ["capacity","I'm so busy working in the business that I can't work on it.","Я так занят(а) работой в бизнесе, что не успеваю работать над ним."]
+ ["clarity",0,"If a stranger asked why they should choose us over a competitor, I'd need more than one sentence.","Если незнакомец спросит, почему выбрать нас, а не конкурента, мне не хватит одного предложения."],
+ ["visibility",0,"The people who find us tend to stay. Not enough people find us.","Те, кто нас находит, обычно остаются. Только находят нас слишком немногие."],
+ ["conversion",0,"People look at our website, page or shop, then leave without getting in touch.","Люди смотрят наш сайт, страницу или магазин и уходят, так и не связавшись с нами."],
+ ["loyalty",0,"After a sale, we rarely contact the customer again unless they contact us.","После продажи мы редко пишем клиенту, если он не напишет первым."],
+ ["guesswork",0,"I couldn't say which marketing brought in our last ten customers.","Я не смогу сказать, какой маркетинг привёл наших последних десять клиентов."],
+ ["capacity",0,"Marketing happens when I find time. So it happens in bursts, then stops.","Маркетингом я занимаюсь, когда найду время. Поэтому он идёт рывками и замирает."],
+ ["visibility",1,"When someone searches for what we do in our area, we show up on the first screen.","Когда кто-то ищет то, что мы делаем, в нашем районе, мы на первом экране."],
+ ["conversion",0,"Enquiries often go quiet after they see the price.","Заявки часто замолкают, когда люди видят цену."],
+ ["loyalty",1,"A good share of our sales each month comes from people who have bought before.","Заметная часть продаж каждый месяц приходит от тех, кто уже покупал у нас."],
+ ["guesswork",0,"We keep paying for some marketing simply because we always have.","Мы продолжаем платить за часть маркетинга просто потому, что всегда платили."],
+ ["capacity",1,"I have regular time set aside to work on the business, not just in it.","У меня есть регулярное время, чтобы работать над бизнесом, а не только в нём."],
+ ["clarity",0,"We start new things more often than we finish them.","Мы начинаем новое чаще, чем доводим до конца."],
+ ["clarity",1,"Everyone in the business could tell you our top priority for this year.","Любой в нашем бизнесе назовёт главный приоритет на этот год."],
+ ["visibility",0,"Almost all new customers come through word of mouth or people who already know us.","Почти все новые клиенты приходят по сарафанному радио или от тех, кто нас уже знает."],
+ ["conversion",1,"Our website makes it obvious, in seconds, why we're worth what we charge.","Наш сайт за секунды объясняет, почему мы стоим своих денег."],
+ ["loyalty",0,"I couldn't name our ten most valuable customers without checking.","Я не назову десять самых ценных клиентов, не заглянув в записи."],
+ ["guesswork",1,"Every month I look at a few numbers that tell me whether the business is on track.","Каждый месяц я смотрю на несколько цифр, которые показывают, идёт ли бизнес по курсу."],
+ ["capacity",0,"If I stepped away for two weeks, sales and enquiries would slow down.","Если я отойду от дел на две недели, продажи и заявки просядут."]
 ];
-const ORDER = Object.keys(AREAS);
+
+const CTX = [
+ {id:"kind",v:["local","shop","b2b","hospitality","other"],
+  en:{q:"What kind of business is it?",o:["Local services: salon, trades, clinic, studio","Shop or online store","Services for other businesses","Hospitality: café, restaurant, B&B","Something else"]},
+  ru:{q:"Какой у вас бизнес?",o:["Местные услуги: салон, мастерская, клиника, студия","Магазин или интернет-магазин","Услуги для других бизнесов","Гостеприимство: кафе, ресторан, гостевой дом","Другое"]}},
+ {id:"size",v:["solo","2-5","6-20","20+"],
+  en:{q:"How many people work in it, including you?",o:["Just me","2 to 5","6 to 20","More than 20"]},
+  ru:{q:"Сколько человек в нём работает, включая вас?",o:["Только я","От 2 до 5","От 6 до 20","Больше 20"]}},
+ {id:"feel",v:["chaotic","flat","harder","starting"],
+  en:{q:"How does the business feel right now?",o:["Growing, but chaotic","Steady, but flat","Harder than it used to be","Just getting started"]},
+  ru:{q:"Как бизнес ощущается прямо сейчас?",o:["Растёт, но хаотично","Стабильно, но без движения","Тяжелее, чем раньше","Только начинаем"]}}
+];
+
+const SEV = {
+ loose:{en:["Loose knot","Not holding you back yet, but it's tightening. This is the cheapest moment to untie it."],ru:["Слабый узел","Пока не держит, но затягивается. Сейчас его развязать дешевле всего."]},
+ tight:{en:["Tight knot","It's already slowing the business down. You feel it, even if you've never called it this."],ru:["Тугой узел","Он уже тормозит бизнес. Вы это чувствуете, даже если никогда так это не называли."]},
+ hard:{en:["Hard knot","This is the brake. Until it's untied, effort anywhere else will leak away."],ru:["Мёртвый узел","Это тормоз. Пока он не развязан, усилия в других местах будут утекать."]}
+};
+
+/* Paste the Google Apps Script web app URL between the quotes (see setup guide) */
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbyUonprlVoyIX08dNw96j8l332D3anMV4X1p2pnAWiOazuBLcmU3GB6XNuWERJkKk2W/exec";
+
+const UI = {
+ en:{
+  title:"Where is your business stuck?",
+  h1:"Where is your business <i>stuck</i>?",
+  lead:"Busy isn't the same as moving. Answer 18 honest statements and see the knot that's holding your business back, what it's quietly costing you, and how to untie it, starting this week.",
+  facts:"<span><b>5 minutes</b></span><span><b>18 statements</b></span><span><b>Free</b>, with a 30-day plan you can follow on your own</span>",
+  start:"Find my knot", last:d=>`See my last result (${d})`,
+  famH:"Sound familiar?",
+  fam:[["“We're busy all the time. So why doesn't it feel like we're getting anywhere?”","Direction"],["“Customers love us. Once they find us.”","Visibility"],["“People ask for a price. Then silence.”","Conversion"],["“Every month starts from zero.”","Loyalty"],["“We spend on marketing. I couldn't tell you what works.”","Measurement"],["“If I take a week off, everything stops.”","Capacity"]],
+  famP:"Each of these is a knot. Every business has a few, and one that matters more than the rest. Untie that one, and the others loosen. The diagnostic shows you which one it is.",
+  getH:"What you'll walk away with",
+  get:[["Your knot, named","One of six patterns I see again and again in small and family businesses."],["Your movement map","How tight each of the six areas is, side by side."],["What it's really costing you","In customers, money and time. Usually more than it feels."],["Your first move this week","One action. No budget needed."],["A 30-day plan","Four weeks, one step each. Something you can do without me."],["A copy by email","So you can come back to it, and check your progress."]],
+  whyH:"Why 18 statements are enough",
+  whyP:["A business leaves a trace. When what it wants, what it says, what it does and how it feels line up, the trace runs straight. When they don't, it knots.","The statements are built to find that knot. Some will feel uncomfortably accurate. That's the point.","The method comes from 20 years of working with business owners, from family firms to global brands. Not theory. Patterns."],
+  tip:"Go with your first answer. It's usually the honest one.",
+  start2:"Start the diagnostic",
+  back:"Back",
+  qlabel:(n,t)=>`Statement ${n} of ${t}`, qhint:"How true is this for your business?",
+  clabel:(n,t)=>`About your business · ${n} of ${t}`, chint:"So your result fits your business.",
+  opts:["Not true for us","Partly","Mostly","That's exactly us"],
+  pause:[{h:"A third of the way.",p:"Notice which statements made you pause. The pause is often the answer.",b:"Keep going"},{h:"Two thirds done.",p:"If one statement stung a little, that's useful. Stings point to knots.",b:"Nearly there"}],
+  gateH:"Your result is ready.",
+  gateP:"Tell me where to send it. You'll see it here straight away, with a copy by email to keep and to check your 30-day plan against.",
+  fName:"Your name", fEmail:"Email", fBiz:"Business name (optional)", fOne:"If you could fix one thing in the business tomorrow, what would it be? (optional)",
+  fMkt:"Also send me a few short emails with ideas for my type of knot. Unsubscribe any time.",
+  fNote:'By continuing, you agree that Marina Murray (Trace) keeps your answers and contact details to send you your result. Your answers are read by me, never sold. <a href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a>',
+  fBtn:"Show my result", errName:"Please add your name.", errEmail:"Please check your email address.",
+  yours:"Your result", stuckAt:"Your business is stuck at",
+  feel:{chaotic:n=>`You said the business is growing, but it feels chaotic. Growth exposes knots. ${n} is the one that's showing.`,
+        flat:n=>`You said the business feels steady but flat. Flat is rarely a lack of effort. More often it's a knot, and here it's ${n}.`,
+        harder:n=>`You said things are harder than they used to be. That's rarely one bad year. It's usually a knot that has been tightening quietly. Yours is ${n}.`,
+        starting:n=>`You said the business is just getting started. Good timing: a knot found early costs a fraction of one found late. Watch ${n}.`},
+  flowHarder:"Your answers show no hard knot, yet you say things are harder than they used to be. That gap deserves a closer look. Sometimes the knot sits outside these six areas.",
+  map:"Your movement map", mapNote:"Higher means more stuck. Above 50%, a knot is already slowing the business down.",
+  signs:"Signs you'll recognise", going:"What's really going on", cost:"What it's costing you", knots:"Knots rarely come alone",
+  second:(l,n,name,pair)=>`Your second knot is <b>${l}</b> (${n}%), the pattern I call ${name}. ${pair}`,
+  double:(a,b,pair)=>`Two knots are pulled equally tight: <b>${a}</b> and <b>${b}</b>. ${pair} Start with ${a.toLowerCase()}: it sits upstream, so untying it loosens the other.`,
+  single:"Only one real knot. Good news: all your effort has one clear target.",
+  moving:"What's already moving:", noMoving:"<b>No area is fully free yet.</b> That's why it can feel like pushing in every direction at once. Untie the main knot first. Everything else gets lighter.",
+  first:"Your first move this week", ask:"The question to sit with",
+  plan:"Your 30-day plan", planNote:"One step a week. No budget needed. Tick them off as you go.", week:n=>`Week ${n}`,
+  method:"How the TRACE method would untie it", steps:["Find","Rethink","Do","Measure","Move forward"],
+  flowMean:"What this means", flowTight:(a,n)=>`Your tightest spot is ${a}, at ${n}%. That's where the next gain is hiding.`, flowZero:"Not one area is pulling against you. Protect that.",
+  sent:e=>`A copy is on its way to ${e}.`,
+  ctaH:"You've seen where it's stuck. Now let's untie it, faster.",
+  ctaP:"The plan above works on its own. A Clarity Session gets you there quicker, and further. I already have your answers, so we start from your knot, not from zero. Before we meet, I study your business. You leave with a written strategy for the one thing that matters most right now.",
+  ctaList:"In your session we'd look at:",
+  book:"Book a Clarity Session · £150", addr:"Or simply reply to the email with your result.",
+  mailSubj:n=>`Clarity Session: ${n}`, mailBody:(n,p,name)=>`Hi Marina,\n\nI've just done the diagnostic. My result: ${n}${p}. I'd like to book a Clarity Session.\n\n${name}`,
+  help:"Prefer to go straight to the work?",
+  shareH:"Know a business owner who feels stuck?", shareP:"Send them this diagnostic. Five minutes might show them what a year of busy hasn't.",
+  shareBtn:"Copy a message to share", again:"Take it again", shared:"Copied. Paste it into a message to a friend.", noCopy:"Copying isn't available here.",
+  shareMsg:"I just took a 5-minute diagnostic that shows where your business is stuck. Surprisingly useful, and it gives you a 30-day plan. Try it: marinamurray.com/diagnostic",
+  foot:"A first look, not a verdict. The real picture comes from a conversation. © Trace · marinamurray.com"},
+ ru:{
+  title:"Где застрял ваш бизнес?",
+  h1:"Где <i>застрял</i> ваш бизнес?",
+  lead:"Занятость ещё не движение. Ответьте честно на 18 утверждений и увидите узел, который держит ваш бизнес, во что он тихо обходится и как его развязать, начиная с этой недели.",
+  facts:"<span><b>5 минут</b></span><span><b>18 утверждений</b></span><span><b>Бесплатно</b>, с планом на 30 дней, который можно пройти самостоятельно</span>",
+  start:"Найти свой узел", last:d=>`Мой прошлый результат (${d})`,
+  famH:"Узнаёте?",
+  fam:[["«Мы всё время заняты. Почему же кажется, что мы никуда не движемся?»","Направление"],["«Клиенты нас обожают. Когда находят».","Видимость"],["«Спрашивают цену. А дальше тишина».","Конверсия"],["«Каждый месяц начинается с нуля».","Лояльность"],["«Тратим на маркетинг. Что работает, не скажу».","Измерение"],["«Стоит мне уйти на неделю, и всё встаёт».","Ресурс"]],
+  famP:"Каждая из этих фраз — узел. У любого бизнеса их несколько, и один важнее остальных. Развяжите его, и остальные ослабнут. Диагностика покажет, какой именно.",
+  getH:"Что вы получите",
+  get:[["Ваш узел, названный по имени","Один из шести сценариев, которые я раз за разом вижу в малом и семейном бизнесе."],["Карту движения","Насколько затянута каждая из шести зон, рядом друг с другом."],["Во что это на самом деле обходится","В клиентах, деньгах и времени. Обычно больше, чем кажется."],["Первый шаг на этой неделе","Одно действие. Бюджет не нужен."],["План на 30 дней","Четыре недели, по шагу в неделю. То, что можно сделать без меня."],["Копию на почту","Чтобы вернуться к ней и сверить прогресс."]],
+  whyH:"Почему 18 утверждений достаточно",
+  whyP:["Бизнес оставляет след. Когда то, чего он хочет, что говорит, что делает и как себя чувствует, совпадает, след идёт прямо. Когда нет, он завязывается в узел.","Утверждения построены так, чтобы найти этот узел. Некоторые окажутся неприятно точными. В этом и смысл.","Методика выросла из 20 лет работы с владельцами бизнеса, от семейных компаний до глобальных брендов. Не теория. Закономерности."],
+  tip:"Отвечайте первым, что пришло в голову. Обычно это и есть честный ответ.",
+  start2:"Пройти диагностику",
+  back:"Назад",
+  qlabel:(n,t)=>`Утверждение ${n} из ${t}`, qhint:"Насколько это про ваш бизнес?",
+  clabel:(n,t)=>`О вашем бизнесе · ${n} из ${t}`, chint:"Чтобы результат подходил именно вам.",
+  opts:["Не про нас","Отчасти","В основном да","Это точно про нас"],
+  pause:[{h:"Треть пути позади.",p:"Заметьте, на каких утверждениях вы задержались. Заминка часто и есть ответ.",b:"Дальше"},{h:"Две трети готово.",p:"Если какое-то утверждение кольнуло, это полезно. Там, где колет, обычно и узел.",b:"Почти всё"}],
+  gateH:"Ваш результат готов.",
+  gateP:"Скажите, куда его прислать. Здесь вы увидите его сразу, а копия на почте останется с вами, чтобы сверяться с планом на 30 дней.",
+  fName:"Ваше имя", fEmail:"Email", fBiz:"Название бизнеса (необязательно)", fOne:"Если бы завтра можно было исправить в бизнесе одно, что бы это было? (необязательно)",
+  fMkt:"Присылайте мне несколько коротких писем с идеями для моего типа узла. Отписаться можно в любой момент.",
+  fNote:'Продолжая, вы соглашаетесь, что Марина Маррей (Trace) хранит ваши ответы и контакты, чтобы прислать вам результат. Ваши ответы читаю я, они никому не продаются. <a href="/privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a>',
+  fBtn:"Показать результат", errName:"Пожалуйста, укажите имя.", errEmail:"Пожалуйста, проверьте email.",
+  yours:"Ваш результат", stuckAt:"Ваш бизнес застрял здесь:",
+  feel:{chaotic:n=>`Вы сказали, что бизнес растёт, но хаотично. Рост обнажает узлы. Сейчас проступает «${n}».`,
+        flat:n=>`Вы сказали, что бизнес стабилен, но без движения. Застой редко бывает от недостатка усилий. Чаще это узел, и здесь это «${n}».`,
+        harder:n=>`Вы сказали, что стало тяжелее, чем раньше. Это редко один плохой год. Обычно это узел, который тихо затягивался. Ваш — «${n}».`,
+        starting:n=>`Вы сказали, что бизнес только начинается. Хорошее время: узел, найденный рано, стоит в разы дешевле найденного поздно. Присмотритесь к «${n}».`},
+  flowHarder:"Ваши ответы не показывают тугого узла, но вы говорите, что стало тяжелее. Этот разрыв стоит рассмотреть внимательнее. Иногда узел лежит за пределами этих шести зон.",
+  map:"Ваша карта движения", mapNote:"Чем выше процент, тем сильнее застревание. Выше 50% узел уже тормозит бизнес.",
+  signs:"Признаки, которые вы узнаете", going:"Что происходит на самом деле", cost:"Во что это обходится", knots:"Узлы редко бывают одни",
+  second:(l,n,name,pair)=>`Второй узел: <b>${l}</b> (${n}%), я называю это «${name}». ${pair}`,
+  double:(a,b,pair)=>`Два узла затянуты одинаково: <b>${a}</b> и <b>${b}</b>. ${pair} Начните с первого: он стоит выше по течению, и, развязав его, вы ослабите второй.`,
+  single:"Настоящий узел только один. Хорошая новость: у всех ваших усилий одна ясная цель.",
+  moving:"Что уже работает:", noMoving:"<b>Ни одна зона пока не свободна полностью.</b> Поэтому и кажется, что толкаешь во все стороны сразу. Сначала развяжите главный узел. Остальное станет легче.",
+  first:"Ваш первый шаг на этой неделе", ask:"Вопрос, над которым стоит подумать",
+  plan:"Ваш план на 30 дней", planNote:"Один шаг в неделю. Бюджет не нужен. Отмечайте по ходу.", week:n=>`Неделя ${n}`,
+  method:"Как методика TRACE развяжет этот узел", steps:["находим","переосмысляем","делаем","замеряем","движемся вперёд"],
+  flowMean:"Что это значит", flowTight:(a,n)=>`Самое тесное место у вас: ${a}, ${n}%. Именно там спрятан следующий рывок.`, flowZero:"Ни одна зона не тянет вас назад. Берегите это.",
+  sent:e=>`Копия уже летит на ${e}.`,
+  ctaH:"Вы увидели, где застряло. Теперь развяжем, быстрее.",
+  ctaP:"План выше работает и сам по себе. Clarity Session приведёт вас туда быстрее и дальше. Ваши ответы у меня уже есть, поэтому мы начнём с вашего узла, а не с нуля. Перед встречей я изучаю ваш бизнес. После встречи у вас на руках письменная стратегия по самому важному вопросу. Работаю на русском и английском.",
+  ctaList:"На сессии мы разберём:",
+  book:"Записаться на Clarity Session · £150", addr:"Или просто ответьте на письмо с результатом.",
+  mailSubj:n=>`Clarity Session: ${n}`, mailBody:(n,p,name)=>`Здравствуйте, Марина!\n\nЯ прошёл(ла) диагностику. Мой результат: ${n}${p}. Хочу записаться на Clarity Session.\n\n${name}`,
+  help:"Хотите сразу перейти к работе?",
+  shareH:"Знаете владельца бизнеса, который застрял?", shareP:"Отправьте ему эту диагностику. Пять минут могут показать то, чего не показал целый год суеты.",
+  shareBtn:"Скопировать сообщение для друга", again:"Пройти ещё раз", shared:"Скопировано. Вставьте в сообщение другу.", noCopy:"Копирование здесь недоступно.",
+  shareMsg:"Прошла пятиминутную диагностику, которая показывает, где застрял бизнес. Неожиданно полезно, и в конце план на 30 дней. Попробуй: marinamurray.com/diagnostic",
+  foot:"Это первый взгляд, а не приговор. Полная картина складывается в разговоре. © Trace · marinamurray.com"}
+};
+
+const ORDER = ["clarity","visibility","conversion","loyalty","guesswork","capacity"];
+const UPSTREAM = ["clarity","guesswork","capacity","visibility","conversion","loyalty"];
 const LET = ["T","R","A","C","E"], WORD = ["Trace","Reframe","Act","Calibrate","Evolve"];
+const STEPS = [];
+Q.forEach((q,n)=>{ STEPS.push({t:"q",n}); if(n===5) STEPS.push({t:"p",n:0}); if(n===11) STEPS.push({t:"p",n:1}); });
+CTX.forEach((c,n)=>STEPS.push({t:"c",n}));
 const $ = id => document.getElementById(id);
-let ans = new Array(Q.length).fill(null), i = 0, view = "intro";
+const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+
+let ans = new Array(Q.length).fill(null), ctx = {}, step = 0, view = "intro", who = null;
 let L = "en";
 try{ L = localStorage.getItem("trace-lang") || ((navigator.language||"").toLowerCase().startsWith("ru") ? "ru" : "en"); }catch(e){ L = (navigator.language||"").toLowerCase().startsWith("ru") ? "ru" : "en"; }
 const t = () => UI[L];
 const ar = k => AREAS[k][L];
 
+function intro(){
+  const T = t(), last = store.get("trace-diag-last");
+  $("h1").innerHTML = T.h1; $("lead").textContent = T.lead; $("facts").innerHTML = T.facts;
+  $("start").textContent = T.start; $("start2").textContent = T.start2; $("tip").textContent = T.tip;
+  $("lastlink").hidden = !last; if(last) $("lastlink").textContent = T.last(new Date(last.ts).toLocaleDateString(L==="ru"?"ru-RU":"en-GB"));
+  $("famH").textContent = T.famH; $("famP").textContent = T.famP;
+  $("fam").innerHTML = T.fam.map(([q,a])=>`<li><span class="quote">${q}</span><span class="zone">${a}</span></li>`).join("");
+  $("getH").textContent = T.getH;
+  $("get").innerHTML = T.get.map(([h,p],n)=>`<li><span class="num">${n+1}</span><span><b>${h}</b>${p}</span></li>`).join("");
+  $("whyH").textContent = T.whyH; $("whyP").innerHTML = T.whyP.map(p=>`<p>${p}</p>`).join("");
+}
 function staticText(){
   document.documentElement.lang = L==="ru" ? "ru" : "en-GB";
-  document.title = L==="ru" ? "Где застрял ваш бизнес?" : "Where is your business stuck?";
-  $("sub").innerHTML = t().sub; $("h1").innerHTML = t().h1; $("lead").textContent = t().lead;
-  $("facts").innerHTML = t().facts; $("start").textContent = t().start; $("back").textContent = t().back;
-  $("foot").textContent = t().foot; $("opts").setAttribute("aria-label", t().group);
-  for(const b of document.querySelectorAll(".lang button")){ b.setAttribute("aria-pressed", b.dataset.l===L); }
+  document.title = t().title;
+  $("back").textContent = t().back; $("foot").textContent = t().foot;
+  for(const b of document.querySelectorAll(".lang button")) b.setAttribute("aria-pressed", b.dataset.l===L);
+  intro(); gateText();
   if(view==="intro") $("count").textContent = "";
 }
 document.querySelector(".lang").addEventListener("click", e=>{
   const b = e.target.closest("button"); if(!b || b.dataset.l===L) return;
   L = b.dataset.l; try{ localStorage.setItem("trace-lang", L); }catch(e){}
-  staticText(); if(view==="quiz") renderQ(); if(view==="result") result();
+  staticText(); if(view==="quiz") renderStep(); if(view==="result") result();
 });
 
-function show(id){ view = id; for(const s of ["intro","quiz","result"]) $(s).hidden = s!==id; window.scrollTo({top:0,behavior:"smooth"}); }
-function renderQ(){
-  $("qlabel").textContent = t().qlabel(i+1, Q.length);
-  $("count").textContent = `${i+1} / ${Q.length}`;
-  $("bar").style.width = (i/Q.length*100)+"%";
-  $("q").textContent = Q[i][L==="ru"?2:1];
-  $("opts").innerHTML = t().opts.map((l,v)=>`<button class="opt${ans[i]===v?" on":""}" data-v="${v}">${l}<em>${"●".repeat(v)}${"○".repeat(3-v)}</em></button>`).join("");
-  $("back").style.visibility = i ? "visible" : "hidden";
+function show(id){ view = id; for(const s of ["intro","quiz","gate","result"]) $(s).hidden = s!==id; window.scrollTo({top:0,behavior:"smooth"}); }
+
+function renderStep(){
+  const T = t(), st = STEPS[step];
+  $("bar").style.width = (step/STEPS.length*100)+"%";
+  $("back").style.visibility = step ? "visible" : "hidden";
+  $("pause").hidden = st.t!=="p"; $("ask").hidden = st.t==="p";
+  if(st.t==="p"){
+    const P = T.pause[st.n]; $("count").textContent = "";
+    $("pause").innerHTML = `<h2>${P.h}</h2><p>${P.p}</p><button class="btn" id="cont">${P.b}</button>`;
+    $("cont").addEventListener("click", next); $("cont").focus({preventScroll:true});
+    return;
+  }
+  if(st.t==="q"){
+    $("qlabel").textContent = T.qlabel(st.n+1, Q.length); $("qhint").textContent = T.qhint;
+    $("count").textContent = `${st.n+1} / ${Q.length}`;
+    $("q").textContent = Q[st.n][L==="ru"?3:2];
+    $("opts").innerHTML = T.opts.map((l,v)=>`<button class="opt${ans[st.n]===v?" on":""}" data-v="${v}">${l}<em>${"●".repeat(v)}${"○".repeat(3-v)}</em></button>`).join("");
+  } else {
+    const C = CTX[st.n];
+    $("qlabel").textContent = T.clabel(st.n+1, CTX.length); $("qhint").textContent = T.chint;
+    $("count").textContent = "";
+    $("q").textContent = C[L].q;
+    $("opts").innerHTML = C[L].o.map((l,v)=>`<button class="opt${ctx[C.id]===v?" on":""}" data-v="${v}">${l}</button>`).join("");
+  }
+  $("opts").setAttribute("aria-label", st.t==="q" ? T.qhint : C_label());
 }
-$("start").addEventListener("click",()=>{ i=0; show("quiz"); renderQ(); });
+function C_label(){ const st = STEPS[step]; return st.t==="c" ? CTX[st.n][L].q : ""; }
+function next(){
+  if(step < STEPS.length-1){ step++; renderStep(); $("opts").firstElementChild?.focus({preventScroll:true}); }
+  else { if(who){ $("fname").value = who.name||""; $("femail").value = who.email||""; } show("gate"); setTimeout(()=>$("fname").focus({preventScroll:true}),300); }
+}
+$("start").addEventListener("click",()=>begin());
+$("start2").addEventListener("click",()=>begin());
+function begin(){ step=0; show("quiz"); renderStep(); }
+$("lastlink").addEventListener("click",()=>{
+  const last = store.get("trace-diag-last"); if(!last) return;
+  ans = last.ans; ctx = last.ctx||{}; who = last.who; show("result"); result();
+});
 $("opts").addEventListener("click",e=>{
   const b = e.target.closest(".opt"); if(!b) return;
-  ans[i] = +b.dataset.v;
+  const st = STEPS[step];
+  if(st.t==="q") ans[st.n] = +b.dataset.v; else ctx[CTX[st.n].id] = +b.dataset.v;
   for(const o of $("opts").children) o.classList.toggle("on", o===b);
-  setTimeout(()=>{ if(i<Q.length-1){ i++; renderQ(); $("opts").firstElementChild?.focus({preventScroll:true}); } else { show("result"); result(); } },220);
+  setTimeout(next, 220);
 });
-$("back").addEventListener("click",()=>{ if(i>0){ i--; renderQ(); } });
+$("back").addEventListener("click",()=>{ if(step>0){ step--; renderStep(); } });
 
-function scores(){
-  const s = {}; for(const k of ORDER) s[k]=0;
-  Q.forEach(([k],n)=>{ s[k]+=ans[n]||0; });
-  for(const k of ORDER) s[k]=Math.round(s[k]/9*100);
-  return s;
+/* ---------- gate ---------- */
+function gateText(){
+  const T = t();
+  $("gateH").textContent = T.gateH; $("gateP").textContent = T.gateP;
+  $("lname").textContent = T.fName; $("lemail").textContent = T.fEmail; $("lbiz").textContent = T.fBiz; $("lone").textContent = T.fOne;
+  $("lmkt").textContent = T.fMkt; $("gnote").innerHTML = T.fNote; $("gbtn").textContent = T.fBtn;
 }
+$("gform").addEventListener("submit", e=>{
+  e.preventDefault();
+  const T = t(), name = $("fname").value.trim(), email = $("femail").value.trim();
+  $("gerr").textContent = "";
+  if(!name){ $("gerr").textContent = T.errName; $("fname").focus(); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ $("gerr").textContent = T.errEmail; $("femail").focus(); return; }
+  who = {name, email, biz:$("fbiz").value.trim(), one:$("fone").value.trim(), mkt:$("fmkt").checked};
+  const r = compute();
+  send(payload(r, $("fweb").value));
+  store.set("trace-diag-last", {ans, ctx, who:{name, email}, ts:Date.now()});
+  try{ gtag("event","diagnostic_lead",{result: r.flowing ? "flowing" : r.top}); }catch(e){}
+  try{ gtag("event","diagnostic_complete",{result: r.flowing ? "flowing" : r.top}); }catch(e){}
+  show("result"); result();
+});
+function payload(r, hp){
+  const ctxv = {}; CTX.forEach(c=>{ ctxv[c.id] = ctx[c.id]!=null ? c.en.o[ctx[c.id]] : ""; ctxv[c.id+"Key"] = ctx[c.id]!=null ? c.v[ctx[c.id]] : ""; });
+  return {v:2, lang:L, name:who.name, email:who.email, business:who.biz, oneThing:who.one, marketing:who.mkt,
+    kind:ctxv.kind, size:ctxv.size, feel:ctxv.feel, feelKey:ctxv.feelKey,
+    result: r.flowing ? "flowing" : r.top, severity: r.sev, mainPct: r.s[r.top],
+    second: (!r.flowing && r.s[r.sec]>=44) ? r.sec : "", secondPct: r.s[r.sec],
+    scores: r.s, answers: ans.slice(),
+    answersText: Q.map((q,n)=>`${n+1}. ${q[2]}${q[1]?" [reversed]":""} → ${ans[n]!=null?UI.en.opts[ans[n]]:"-"}`),
+    page: location.href, referrer: document.referrer, website: hp||""};
+}
+function send(p){
+  if(!ENDPOINT) return;
+  try{ fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p),keepalive:true}).catch(()=>{}); }catch(e){}
+}
+
+/* ---------- scoring ---------- */
+function compute(){
+  const raw = {}, hard = {}; ORDER.forEach(k=>{ raw[k]=0; hard[k]=0; });
+  Q.forEach(([k,rev],n)=>{ const v = ans[n]; if(v==null) return; const sc = rev ? 3-v : v; raw[k]+=sc; if(sc===3) hard[k]++; });
+  const s = {}; ORDER.forEach(k=>s[k]=Math.round(raw[k]/9*100));
+  const ranked = [...ORDER].sort((a,b)=> s[b]-s[a] || hard[b]-hard[a] || UPSTREAM.indexOf(a)-UPSTREAM.indexOf(b));
+  const top = ranked[0], sec = ranked[1], low = ranked[ranked.length-1];
+  const flowing = s[top] < 40;
+  const sev = flowing ? "flow" : s[top]>=78 ? "hard" : s[top]>=56 ? "tight" : "loose";
+  const double = !flowing && s[sec]===s[top] && hard[sec]===hard[top];
+  return {s, ranked, top, sec, low, flowing, sev, double};
+}
+const pair = (a,b) => (PAIRS[a+"|"+b]||PAIRS[b+"|"+a])[L];
 const svcTable = rows => `<table class="svc">${rows.map(([a,b,c])=>`<tr><td>${a}<small>${b}</small></td><td>${c}</td></tr>`).join("")}</table>`;
+const list = (arr, cls) => `<ul class="${cls}">${arr.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 
 function result(){
-  const T = t(), s = scores();
-  const ranked = [...ORDER].sort((a,b)=>s[b]-s[a]);
-  const top = ranked[0], sec = ranked[1], low = ranked[ranked.length-1];
-  const A = ar(top), flowing = s[top] < 34;
+  const T = t(), r = compute(), {s, ranked, top, sec, low, flowing, sev} = r;
+  const A = flowing ? AREAS.flowing[L] : ar(top);
+  const feelKey = ctx.feel!=null ? CTX[2].v[ctx.feel] : null;
   $("count").textContent = T.yours;
-  const bars = ranked.map(k=>`<div class="bar${k===top&&!flowing?" top":""}"><span>${ar(k).label}</span><div class="t"><i data-w="${s[k]}"></i></div><span class="n">${s[k]}%</span></div>`).join("");
+  const bars = ranked.map(k=>`<div class="bar${k===top&&!flowing?" top":s[k]>=56?" hi":""}"><span>${ar(k).label}</span><div class="t"><i data-w="${s[k]}"></i><b class="mark" aria-hidden="true"></b></div><span class="n">${s[k]}%</span></div>`).join("");
+  const sevB = flowing ? "" : `<p class="sev sev-${sev}"><b>${SEV[sev][L][0]} · ${s[top]}%</b> ${SEV[sev][L][1]}</p>`;
+  let feel = "";
+  if(feelKey && !flowing) feel = `<p class="feel">${T.feel[feelKey](A.name)}</p>`;
+  if(feelKey==="harder" && flowing) feel = `<p class="feel">${T.flowHarder}</p>`;
   const head = flowing
-    ? `<p class="kicker">${T.yours}</p><h1>${T.flowH}</h1><p class="aha">${T.flowAha}</p>`
-    : `<p class="kicker">${T.stuckAt}</p><h1>${A.name}</h1><p class="aha">${A.aha}</p>`;
+    ? `<p class="kicker">${T.yours}</p><h1>${A.name}.</h1><p class="aha">${A.aha}</p>`
+    : `<p class="kicker">${T.stuckAt}</p><h1>${A.name}</h1><p class="aha">${A.aha}</p>${sevB}`;
+  const plan = `<div class="sec"><h3>${T.plan}</h3><p class="note">${T.planNote}</p><ol class="plan">${A.plan.map((p,n)=>`<li><label><input type="checkbox" data-w="${n}"><span><b>${T.week(n+1)}</b>${p}</span></label></li>`).join("")}</ol></div>`;
+  const firstBox = `<div class="sec move"><h3>${T.first}</h3><p>${A.first}</p><p class="askq"><b>${T.ask}:</b> <i>${A.ask}</i></p></div>`;
+  let knots = "";
+  if(!flowing){
+    const second = r.double ? T.double(ar(top).label, ar(sec).label, pair(top,sec))
+      : s[sec]>=44 ? T.second(ar(sec).label.toLowerCase(), s[sec], ar(sec).name, pair(top,sec)) : T.single;
+    const strength = s[low]<=33 ? `<b>${T.moving}</b> ${ar(low).label}. ${ar(low).strong}` : T.noMoving;
+    knots = `<div class="sec"><h3>${T.knots}</h3><p>${second}</p><p>${strength}</p></div>`;
+  }
   const body = flowing ? `
-   <div class="sec"><h3>${T.flowMean}</h3><p>${T.flowP1}</p><p>${T.flowP2(ar(top).label.toLowerCase(), s[top])}</p></div>
-   <div class="sec move"><h3>${T.first}</h3><p>${T.flowFirst}</p></div>
-   <div class="sec"><h3>${T.help}</h3>${svcTable(T.flowSvc)}</div>` : `
+   <div class="sec"><h3>${T.flowMean}</h3><p>${A.going}</p><p>${s[top]>0 ? T.flowTight(ar(top).label.toLowerCase(), s[top]) : T.flowZero}</p></div>
+   ${firstBox}${plan}` : `
+   <div class="sec"><h3>${T.signs}</h3>${list(A.signs,"signs")}</div>
    <div class="sec"><h3>${T.going}</h3><p>${A.going}</p></div>
    <div class="sec"><h3>${T.cost}</h3><p>${A.cost}</p></div>
-   <div class="sec"><h3>${T.knots}</h3><p>${T.second(ar(sec).label.toLowerCase(), s[sec], ar(sec).name, ar(sec).aha)}</p><p><b>${T.moving}</b> ${ar(low).label}. ${ar(low).strong}</p></div>
-   <div class="sec move"><h3>${T.first}</h3><p>${A.first}</p></div>
-   <div class="sec"><h3>${T.method}</h3><ol class="steps">${A.path.map((p,n)=>`<li><span class="L">${LET[n]}</span><span><b>${WORD[n]}${L==="ru"?` · ${T.steps[n]}`:""}</b>${p}</span></li>`).join("")}</ol></div>
-   <div class="sec"><h3>${T.help}</h3>${svcTable(A.svc)}</div>`;
-  $("result").innerHTML = `${head}
+   ${knots}${firstBox}${plan}
+   <div class="sec"><h3>${T.method}</h3><ol class="steps">${A.path.map((p,n)=>`<li><span class="L">${LET[n]}</span><span><b>${WORD[n]}${L==="ru"?` · ${T.steps[n]}`:""}</b>${p}</span></li>`).join("")}</ol></div>`;
+  const pct = flowing ? "" : ` (${s[top]}%)`;
+  const mail = `mailto:marina@marinamurray.com?subject=${encodeURIComponent(T.mailSubj(A.name))}&body=${encodeURIComponent(T.mailBody(A.name, pct, who?who.name:""))}`;
+  $("result").innerHTML = `${head}${feel}
+   ${who&&who.email ? `<p class="sent">${esc(T.sent(who.email))}</p>` : ""}
    <div class="map"><h3>${T.map}</h3>${bars}<p>${T.mapNote}</p></div>
    ${body}
-   <div class="cta"><h2>${T.ctaH}</h2><p>${T.ctaP}</p>
-     <div class="row"><a class="btn" href="/#contact" style="text-decoration:none;display:inline-flex;align-items:center">${T.book}</a>
-     <button class="btn ghost" id="copy">${T.copyBtn}</button></div>
-     <div class="addr">${T.addr}</div><div class="toast" id="t1" role="status"></div></div>
+   <div class="cta"><h2>${T.ctaH}</h2><p>${T.ctaP}</p><p class="cl"><b>${T.ctaList}</b></p>${list(A.session,"clist")}
+     <div class="row"><a class="btn" id="book" href="${mail}" style="text-decoration:none;display:inline-flex;align-items:center">${T.book}</a></div>
+     <div class="addr">${T.addr}</div></div>
+   <div class="sec"><h3>${T.help}</h3>${svcTable(A.svc)}</div>
    <div class="sec"><h3>${T.shareH}</h3><p>${T.shareP}</p><div class="row"><button class="btn ghost" id="share">${T.shareBtn}</button><button class="link" id="again">${T.again}</button></div><div class="toast" id="t2" role="status"></div></div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{ for(const b of document.querySelectorAll(".bar i")) b.style.width = b.dataset.w+"%"; }));
-  const summary = `${T.sumHead}\n\n${T.sumStuck}: ${flowing?T.sumFlow:A.name}\n\n` + ranked.map(k=>`${ar(k).label}: ${s[k]}%`).join("\n") + `\n\n${T.sumEnd}`;
-  const copy = async(txt,el,msg)=>{ try{ await navigator.clipboard.writeText(txt); $(el).textContent = msg; }catch(e){ $(el).textContent = T.noCopy; } };
-  try{ gtag("event","diagnostic_complete",{result: flowing ? "flowing" : top}); }catch(e){}
-  $("copy").addEventListener("click",()=>{ try{ gtag("event","copy_results",{result: flowing ? "flowing" : top}); }catch(e){} copy(summary,"t1",T.copied); });
-  $("share").addEventListener("click",()=>copy(T.shareMsg,"t2",T.shared));
-  $("again").addEventListener("click",()=>{ ans = new Array(Q.length).fill(null); i=0; show("quiz"); renderQ(); });
+  const done = store.get("trace-diag-plan") || {};
+  const pk = flowing ? "flowing" : top;
+  for(const c of document.querySelectorAll(".plan input")){
+    c.checked = !!(done[pk]||[])[+c.dataset.w];
+    c.addEventListener("change",()=>{ const d = store.get("trace-diag-plan")||{}; d[pk] = d[pk]||[]; d[pk][+c.dataset.w] = c.checked; store.set("trace-diag-plan", d); });
+  }
+  $("book").addEventListener("click",()=>{ try{ gtag("event","clarity_click",{link_location:"diagnostic_result",result:pk}); }catch(e){} });
+  $("share").addEventListener("click", async()=>{ try{ await navigator.clipboard.writeText(T.shareMsg); $("t2").textContent = T.shared; }catch(e){ $("t2").textContent = T.noCopy; } });
+  $("again").addEventListener("click",()=>{ ans = new Array(Q.length).fill(null); ctx = {}; step = 0; show("quiz"); renderStep(); });
 }
 staticText();
+
 }
 </script>
 <!-- Lead tracking for Google Analytics (sent only if cookies accepted) -->
