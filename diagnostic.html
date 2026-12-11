@@ -184,6 +184,11 @@ html[lang=ru] .sitenav .en,html:not([lang=ru]) .sitenav .ru{display:none}
 .sev .sevx{display:block;margin-top:6px;color:var(--muted)}
 .sev b{display:inline;color:var(--teal)}
 .bar .kn{display:block;font-size:12px;color:var(--teal);font-style:italic;line-height:1.2}
+.bar{grid-template-columns:minmax(0,11em) minmax(0,1fr) 7.5em}
+.bar .n small.st{display:block;font-size:11px;font-weight:400;color:var(--muted);line-height:1.2;white-space:nowrap}
+.bar.top .n small.st{color:var(--teal)}
+.map p.mapnote{margin:0 0 14px;font-size:14px;color:var(--muted)}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 7.5em}}
 </style>
 </head>
 
@@ -523,7 +528,7 @@ const UI = {
         harder:n=>`You said things are harder than they used to be. That's rarely one bad year. It's usually a knot that has been tightening quietly. Yours is ${n}.`,
         starting:n=>`You said the business is just getting started. Good timing: a knot found early costs a fraction of one found late. Watch ${n}.`},
   flowHarder:"Your answers show no hard knot, yet you say things are harder than they used to be. That gap deserves a closer look. Sometimes the knot sits outside these six areas.",
-  map:"Your movement map", mapNote:"Six areas of the business. The higher the number, the tighter the knot. Above 50%, it is already slowing the business down. The two tightest areas show their knot's name.",
+  map:"Your movement map", mapNote:"How much each area of the business is holding you back: 0% means it moves freely, 100% means it is completely stuck. Areas are listed from the tightest down.", status:["moving","tightening","slowing growth","holding you back"],
   signs:"Signs you'll recognise", going:"What's really going on", cost:"What it's costing you", knots:"Knots rarely come alone",
   second:(l,n,name,pair)=>`Your second knot is <b>${name}</b> (zone: ${l}), ${n}%. ${pair}`,
   double:(a,an,b,bn,pair)=>`Two knots are pulled equally tight: <b>${an}</b> (zone: ${a}) and <b>${bn}</b> (zone: ${b}). ${pair} Start with the first: it sits upstream, so untying it loosens the other.`,
@@ -576,7 +581,7 @@ const UI = {
         harder:n=>`Вы отметили, что стало сложнее, чем раньше. Обычно дело не в одном неудачном годе, а в узле, который тихо затягивался. У вас это «${n}».`,
         starting:n=>`Вы отметили, что бизнес только начинается. Удачный момент: узел, найденный рано, обходится в разы дешевле. Присмотритесь к «${n}».`},
   flowHarder:"Ответы не показывают серьёзного узла, но вы говорите, что стало сложнее. Это расхождение стоит разобрать: иногда причина лежит за пределами этих шести зон.",
-  map:"Ваша карта движения", mapNote:"Шесть зон бизнеса. Чем выше процент, тем туже узел. Выше 50% он уже тормозит бизнес. У двух самых затянутых зон рядом стоит название узла.",
+  map:"Ваша карта движения", mapNote:"Насколько каждая зона сдерживает бизнес: 0% — всё движется свободно, 100% — зона полностью застряла. Зоны идут от самой затянутой.", status:["движется","затягивается","тормозит рост","держит на месте"],
   signs:"Знакомые признаки", going:"Что происходит на самом деле", cost:"Во что это вам обходится", knots:"Узлы редко бывают одни",
   second:(l,n,name,pair)=>`Второй узел — <b>«${name}»</b> (зона: ${l}), ${n}%. ${pair}`,
   double:(a,an,b,bn,pair)=>`Два узла затянуты одинаково: <b>«${an}»</b> (зона: ${a}) и <b>«${bn}»</b> (зона: ${b}). ${pair} Начните с первого: он выше по течению, и, развязав его, вы ослабите второй.`,
@@ -746,7 +751,7 @@ function result(){
   const A = flowing ? AREAS.flowing[L] : ar(top);
   const feelKey = ctx.feel!=null ? CTX[2].v[ctx.feel] : null;
   $("count").textContent = T.yours;
-  const bars = ranked.map(k=>`<div class="bar${k===top&&!flowing?" top":s[k]>=56?" hi":""}"><span>${ar(k).label}${(!flowing&&(k===top||(k===sec&&s[sec]>=44)))?`<small class="kn">${qn(k)}</small>`:""}</span><div class="t"><i data-w="${s[k]}"></i><b class="mark" aria-hidden="true"></b></div><span class="n">${s[k]}%</span></div>`).join("");
+  const bars = ranked.map(k=>`<div class="bar${k===top&&!flowing?" top":s[k]>=56?" hi":""}"><span>${ar(k).label}${(!flowing&&(k===top||(k===sec&&s[sec]>=44)))?`<small class="kn">${qn(k)}</small>`:""}</span><div class="t"><i data-w="${s[k]}"></i><b class="mark" aria-hidden="true"></b></div><span class="n">${s[k]}%<small class="st">${T.status[s[k]>=78?3:s[k]>=56?2:s[k]>=40?1:0]}</small></span></div>`).join("");
   const sevB = flowing ? "" : `<p class="sev sev-${sev}"><span class="zbadge">${T.zone} · ${ar(top).label}</span> <b>${SEV[sev][L][0].toLowerCase()} · ${s[top]}%</b><span class="sevx">${SEV[sev][L][1]}</span></p>`;
   let feel = "";
   if(feelKey && !flowing) feel = `<p class="feel">${T.feel[feelKey](A.name)}</p>`;
@@ -775,7 +780,7 @@ function result(){
   const mail = `mailto:marina@marinamurray.com?subject=${encodeURIComponent(T.mailSubj(A.name))}&body=${encodeURIComponent(T.mailBody(A.name, pct, who?who.name:""))}`;
   $("result").innerHTML = `${head}${feel}
    ${who&&who.email ? `<p class="sent">${esc(T.sent(who.email))}</p>` : ""}
-   <div class="map"><h3>${T.map}</h3>${bars}<p>${T.mapNote}</p></div>
+   <div class="map"><h3>${T.map}</h3><p class="mapnote">${T.mapNote}</p>${bars}</div>
    ${body}
    <div class="cta"><h2>${T.ctaH}</h2><p>${T.ctaP}</p><p class="cl"><b>${T.ctaList}</b></p>${list(A.session,"clist")}
      <div class="row"><a class="btn" id="book" href="${mail}" style="text-decoration:none;display:inline-flex;align-items:center">${T.book}</a></div>
