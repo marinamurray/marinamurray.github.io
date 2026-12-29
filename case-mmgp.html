@@ -276,27 +276,30 @@
   <a href="https://www.instagram.com/mmgp.shaving/" target="_blank">@mmgp.shaving →</a>
 </div>
 
-<div class="cta">
-  <div data-lang="en" class="lang-active">
-    <h2>Ready to talk?</h2>
-    <a class="btn" href="mailto:marina@marinamurray.com">Book a Clarity Session</a>
-  </div>
-  <div data-lang="ru">
-    <h2>Готовы поговорить?</h2>
-    <a class="btn" href="mailto:marina@marinamurray.com">Записаться на Clarity Session</a>
-  </div>
-</div>
-
+<style>
+.wm{background:#0F6E56;color:#fff;width:100vw;margin:4rem calc(50% - 50vw) 0;padding:5rem 1.25rem}.wm-in{max-width:1020px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:2.5rem 4.5rem;align-items:center;text-align:left}
+.wm img{display:block;width:100%;height:auto;border-radius:6px}.wm h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2rem,4vw,3.5rem);line-height:1.15;color:#fff;margin:0 0 1rem;border:0;padding:0}.wm p{font-size:1.1rem;font-weight:300;line-height:1.7;color:#fff;opacity:1;margin:0 0 2rem;max-width:46ch}
+.wm a{display:inline-block;background:#fff;color:#0F6E56;text-decoration:none;font:500 .85rem 'DM Sans',sans-serif;letter-spacing:.08em;padding:1rem 2rem;border-radius:2px}.wm .wm-ig{display:block;width:max-content;max-width:100%;margin-top:1.4rem;padding:0;background:none;color:#fff;font-weight:400;font-size:1rem;letter-spacing:0;text-decoration:underline;text-underline-offset:.25em}.wm [data-w=ru]{display:none}html[lang^=ru] .wm [data-w=ru]{display:block}html[lang^=ru] .wm [data-w=en]{display:none}
+body:has(#quiz:not([hidden])) .wm,body:has(#gate:not([hidden])) .wm{display:none}body{overflow-x:clip}
+@media(max-width:760px){.wm{padding:3.5rem 1.25rem}.wm-in{grid-template-columns:minmax(0,1fr)}.wm-ph{max-width:340px}}
+</style>
+<section class="wm"><div class="wm-in"><div class="wm-ph"><img alt="Marina Murray" src="/marina-write.jpg" width="820" height="918" loading="lazy"></div>
+<div><h2><span data-w="en">Write to me</span><span data-w="ru">Напишите мне</span></h2>
+<p><span data-w="en">Tell me what's going on. A few lines in any order will do. We'll work it out together.</span><span data-w="ru">Расскажите, что происходит. Можно коротко и не по порядку. Разберёмся вместе.</span></p>
+<a href="/#write"><span data-w="en">Write a letter</span><span data-w="ru">Написать письмо</span></a>
+<a class="wm-ig" href="https://www.instagram.com/marinamurray.trace/" target="_blank" rel="noopener"><span data-w="en">or see me on Instagram →</span><span data-w="ru">или загляните в Instagram →</span></a></div></div></section>
 <footer>Trace · Marina Murray · United Kingdom</footer>
 
 <script>
 function showLang(lang){
+  document.documentElement.lang=lang;try{localStorage.setItem('trace-lang',lang)}catch(e){}
   document.querySelectorAll('[data-lang]').forEach(function(el){
     el.classList.toggle('lang-active', el.getAttribute('data-lang') === lang);
   });
   document.getElementById('btn-en').classList.toggle('active', lang==='en');
   document.getElementById('btn-ru').classList.toggle('active', lang==='ru');
 }
+try{if(localStorage.getItem('trace-lang')==='ru')showLang('ru')}catch(e){}
 </script>
 
 <!-- Lead tracking for Google Analytics (sent only if cookies accepted) -->

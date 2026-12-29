@@ -174,6 +174,7 @@ td:last-child{font-weight:500}
 .index details{scroll-margin-top:90px}@media(max-width:760px){.index details{scroll-margin-top:120px}}
 @media(max-width:700px){.index summary{grid-template-columns:2em minmax(0,1fr) 24px}.index .acc{padding:6px 14px 18px}}
 @media(max-width:360px){.sitenav .links a{font-size:.72rem;letter-spacing:0}}
+.cta{background:#E6F1EC!important;color:#1A1A18!important}.cta h2,.cta p{color:#1A1A18!important}.cta .btn.ghost{color:#1A1A18!important;border-color:#1A1A18!important}.bund>div{background:#E6F1EC!important;color:#1A1A18!important}.bund>div *{color:#1A1A18!important;opacity:1!important}.bund .nm{color:#0F6E56!important}
 </style>
 </head>
 <body>
@@ -183,6 +184,7 @@ td:last-child{font-weight:500}
     <div class="links">
       <a href="/method"><span class="en">The method</span><span class="ru">Методика</span></a>
       <a href="/diagnostic"><span class="en">Free diagnostic</span><span class="ru">Диагностика</span></a>
+      <a href="/case-studies.html"><span class="en">Work</span><span class="ru">Проекты</span></a>
       <a href="/prices" aria-current="page"><span class="en">Services &amp; prices</span><span class="ru">Услуги и цены</span></a>
     </div>
     <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ru">RU</button></div>
@@ -216,16 +218,28 @@ td:last-child{font-weight:500}
     <p data-k="ctaP"></p>
     <div class="btns"><a class="btn" href="/diagnostic" data-k="ctaA"></a><a class="btn ghost" href="/method" data-k="ctaB"></a></div>
   </section>
-  <footer data-k="foot"></footer>
+  <style>
+.wm{background:#0F6E56;color:#fff;width:100vw;margin:4rem calc(50% - 50vw) 0;padding:5rem 1.25rem}.wm-in{max-width:1020px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:2.5rem 4.5rem;align-items:center;text-align:left}
+.wm img{display:block;width:100%;height:auto;border-radius:6px}.wm h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2rem,4vw,3.5rem);line-height:1.15;color:#fff;margin:0 0 1rem;border:0;padding:0}.wm p{font-size:1.1rem;font-weight:300;line-height:1.7;color:#fff;opacity:1;margin:0 0 2rem;max-width:46ch}
+.wm a{display:inline-block;background:#fff;color:#0F6E56;text-decoration:none;font:500 .85rem 'DM Sans',sans-serif;letter-spacing:.08em;padding:1rem 2rem;border-radius:2px}.wm .wm-ig{display:block;width:max-content;max-width:100%;margin-top:1.4rem;padding:0;background:none;color:#fff;font-weight:400;font-size:1rem;letter-spacing:0;text-decoration:underline;text-underline-offset:.25em}.wm [data-w=ru]{display:none}html[lang^=ru] .wm [data-w=ru]{display:block}html[lang^=ru] .wm [data-w=en]{display:none}
+body:has(#quiz:not([hidden])) .wm,body:has(#gate:not([hidden])) .wm{display:none}body{overflow-x:clip}
+@media(max-width:760px){.wm{padding:3.5rem 1.25rem}.wm-in{grid-template-columns:minmax(0,1fr)}.wm-ph{max-width:340px}}
+</style>
+<section class="wm"><div class="wm-in"><div class="wm-ph"><img alt="Marina Murray" src="/marina-write.jpg" width="820" height="918" loading="lazy"></div>
+<div><h2><span data-w="en">Write to me</span><span data-w="ru">Напишите мне</span></h2>
+<p><span data-w="en">Tell me what's going on. A few lines in any order will do. We'll work it out together.</span><span data-w="ru">Расскажите, что происходит. Можно коротко и не по порядку. Разберёмся вместе.</span></p>
+<a href="/#write"><span data-w="en">Write a letter</span><span data-w="ru">Написать письмо</span></a>
+<a class="wm-ig" href="https://www.instagram.com/marinamurray.trace/" target="_blank" rel="noopener"><span data-w="en">or see me on Instagram →</span><span data-w="ru">или загляните в Instagram →</span></a></div></div></section>
+<footer data-k="foot"></footer>
 </div>
 <script>
 {
 const C = {
 en:{sub:"Marina Murray · Business &amp; Marketing", eyebrow:"Services and prices",
  h1:"Where are you stuck right now?", figA:"your business", figB:"stuck here?", figC:"the way forward",
- lead:"Find your situation and open it to see everything that helps with it. My rate is £100 an hour, and you pay only for what you need. Prices are a guide: I confirm a budget before we start.",
+ lead:"Find your situation and open it to see everything that helps with it. Prices are a guide: I confirm a budget before we start. Not sure what to choose? <a href=\"/#start\" style=\"color:inherit\">Write to me</a>, the first step is free.",
  th:["Service","What you get","Price"], thW:["Package","Timeline","What you get","Price"],
- jump:[["#monthly","Monthly support"],["#bundles","Bundles"],["#clarity","Your first move: Clarity Session"]],
+ jump:[["#monthly","Monthly support"],["#bundles","Bundles"],["#start-here","Your first move: free consultation"]],
  secs:[
   ["start","01","Stuck at the start","I have an idea, but no clear plan","Positioning, name, launch plan",[
    ["Business or brand name and positioning","Research into your market, competitors and values, then a choice of names with positioning","from £300"],
@@ -274,7 +288,7 @@ en:{sub:"Marina Murray · Business &amp; Marketing", eyebrow:"Services and price
    ["50 Instagram templates","Ready to use in your brand colours. Add text or a photo and post","from £200"],
    ["Content plan","Topics, formats, posting schedule and ideas for every slot","from £200"]]],
   ["next","11","Simply stuck","I don't know what to do next","Strategy sessions, 12-month plan",[
-   ["Clarity Session","A first look at your business and one clear direction. Details below","£150 fixed"],
+   ["Free consultation","You write to me, I look into it and send three findings: your superpower, where the knot is and your first move","Free"],
    ["Strategy session","Two hours on one decision or problem, with written next steps","£200"],
    ["12-month plan","Goals, priorities, budget and a month-by-month marketing calendar","from £600"],
    ["Hourly support","Help with anything on this page, as and when you need it","£100 / hour"]]]],
@@ -290,19 +304,19 @@ en:{sub:"Marina Murray · Business &amp; Marketing", eyebrow:"Services and price
  bH:"Bundles", bP:"Things that belong together, for less.",
  b:[["Launch Bundle","£900","Name and positioning, logo and visual identity, and a Launch website. Save £100."],["Get Found Bundle","£300","Google Analytics, Google Business Profile and Trustpilot set-up together. Save £90."],["Repeat Customer Bundle","£300","Email newsletter launch plus welcome and after-purchase emails. Save £60."]],
  hH:"How I work",
- h:[["Clarity first","Every project starts with a Clarity Session, so we work on what matters most."],["£100 an hour","You pay only for what you need. I confirm a budget before we start."],["No blank page","I come back with options and first drafts. You choose and correct."],["Support between sessions","I'm available for questions, decisions and moments of doubt."],["Strategy and delivery","I don't just write strategies. I create content and run campaigns with my own hands."],["English and Russian","The same depth and quality in both languages."]],
+ h:[["Your letter", "Tell me what's going on, in your own words. Everything starts here."], ["Analysis", "I look into your request and your business myself. If I need to know more, we'll have a 40-minute call."], ["Three findings", "In writing and free: your superpower, where the knot is and your first move."], ["A clear price", "You choose a service from this page and know the budget before we start. Separate calls and questions are £100 an hour."], ["No blank page", "I take the strongest part of your idea and show you where to start."], ["English and Russian", "The same depth and quality in both languages."]],
  pay:"Payment: 50% to start, the balance on completion. Monthly packages are billed in advance.",
- fK:"Your first move", fH:"Clarity Session", fPr:"£150",
- fP:"Before we meet, you fill in a short questionnaire. I prepare a presentation with my observations, ideas and first strategic options, so we don't start from zero. In the session we go through it together. Afterwards you get a written strategy on the topic that matters most to you right now.",
- fI:"It's your chance to see how I work, before committing to anything more.",
+ fK:"Your first move", fH:"Start with a letter", fPr:"Free",
+ fP:"Tell me what's going on. A few lines in any order will do. We'll work it out together.",
+ fI:"<a href=\"/#start\" style=\"color:inherit\">Write to me</a>",
  ctaH:"Not sure where you're stuck?", ctaP:"Take the free five-minute diagnostic. It shows where your business is stuck and which section of this page to look at.",
  ctaA:"Take the free diagnostic", ctaB:"How the TRACE method works",
  foot:"© Trace · Marina Murray · marinamurray.com · marina@marinamurray.com · Prices in GBP"},
 ru:{sub:"Марина Маррей · бизнес и маркетинг", eyebrow:"Услуги и цены",
  h1:"Где вы застряли сейчас?", figA:"ваш бизнес", figB:"застряли здесь?", figC:"путь вперёд",
- lead:"Найдите свою ситуацию и откройте её, чтобы увидеть всё, что с ней помогает. Моя ставка £100 в час, вы платите только за то, что нужно. Цены ориентировочные: бюджет я подтверждаю до начала работы.",
+ lead:"Найдите свою ситуацию и откройте её, чтобы увидеть всё, что с ней помогает. Цены ориентировочные: бюджет я подтверждаю до начала работы. Не знаете, что выбрать? <a href=\"/#start\" style=\"color:inherit\">Напишите мне</a>, первый шаг бесплатный.",
  th:["Услуга","Что вы получаете","Цена"], thW:["Пакет","Сроки","Что вы получаете","Цена"],
- jump:[["#monthly","Ежемесячное сопровождение"],["#bundles","Пакеты услуг"],["#clarity","Первый шаг: Clarity Session"]],
+ jump:[["#monthly","Ежемесячное сопровождение"],["#bundles","Пакеты услуг"],["#start-here","Первый шаг: бесплатная консультация"]],
  secs:[
   ["start","01","Застряли на старте","Есть идея, но нет ясного плана","Позиционирование, название, план запуска",[
    ["Название и позиционирование бизнеса или бренда","Изучаю рынок, конкурентов и ваши ценности, затем предлагаю варианты названий с позиционированием","от £300"],
@@ -351,7 +365,7 @@ ru:{sub:"Марина Маррей · бизнес и маркетинг", eyebr
    ["50 шаблонов для Instagram","Готовы к работе в цветах вашего бренда. Добавьте текст или фото и публикуйте","от £200"],
    ["Контент-план","Темы, форматы, график публикаций и идеи для каждого поста","от £200"]]],
   ["next","11","Просто застряли","Не знаю, что делать дальше","Стратегические сессии, план на 12 месяцев",[
-   ["Clarity Session","Первый взгляд на ваш бизнес и одно ясное направление. Подробности ниже","£150 фикс."],
+   ["Бесплатная консультация","Вы пишете мне, я разбираю запрос и присылаю три открытия: ваша суперсила, где узел и какой ход первый","Бесплатно"],
    ["Стратегическая сессия","Два часа над одним решением или проблемой, следующие шаги письменно","£200"],
    ["План на 12 месяцев","Цели, приоритеты, бюджет и маркетинговый календарь по месяцам","от £600"],
    ["Почасовая поддержка","Помощь с чем угодно с этой страницы, когда нужно","£100 / час"]]]],
@@ -367,11 +381,11 @@ ru:{sub:"Марина Маррей · бизнес и маркетинг", eyebr
  bH:"Пакеты услуг", bP:"То, что хорошо работает вместе, дешевле.",
  b:[["Launch Bundle","£900","Название и позиционирование, логотип и фирменный стиль, сайт Launch. Экономия £100."],["Get Found Bundle","£300","Google Analytics, профиль в Google и Trustpilot вместе. Экономия £90."],["Repeat Customer Bundle","£300","Запуск рассылки, приветственные письма и письма после покупки. Экономия £60."]],
  hH:"Как я работаю",
- h:[["Сначала ясность","Каждый проект начинается с Clarity Session, чтобы работать над главным."],["£100 в час","Вы платите только за то, что нужно. Бюджет подтверждаю до начала работы."],["Без чистого листа","Я приношу варианты и первые черновики. Вы выбираете и правите."],["Поддержка между сессиями","Я на связи для вопросов, решений и моментов сомнений."],["Стратегия и исполнение","Я не только пишу стратегии. Я делаю контент и веду кампании своими руками."],["Русский и английский","Одинаковая глубина и качество на обоих языках."]],
+ h:[["Ваше письмо", "Расскажите своими словами, что происходит. С него всё начинается."], ["Разбор", "Я лично изучаю ваш запрос и ваш бизнес. Если нужно уточнить, созвонимся на 40 минут."], ["Три открытия", "Письменно и бесплатно: ваша суперсила, где узел и какой ход первый."], ["Понятная цена", "Вы выбираете услугу с этой страницы и знаете бюджет до начала работы. Отдельные созвоны и вопросы — £100 в час."], ["Без чистого листа", "Я беру самое сильное из вашей идеи и показываю, с чего начать."], ["Русский и английский", "Одинаковая глубина и качество на обоих языках."]],
  pay:"Оплата: 50% на старте, остальное по завершении. Ежемесячные пакеты оплачиваются заранее.",
- fK:"Ваш первый шаг", fH:"Clarity Session", fPr:"£150",
- fP:"Перед встречей вы заполняете короткую анкету. Я готовлю презентацию со своими наблюдениями, идеями и первыми стратегическими вариантами, чтобы мы не начинали с нуля. На сессии проходим её вместе. После вы получаете письменную стратегию по самому важному для вас сейчас вопросу.",
- fI:"Это возможность увидеть, как я работаю, прежде чем решаться на большее.",
+ fK:"Ваш первый шаг", fH:"Начните с письма", fPr:"Бесплатно",
+ fP:"Расскажите, что происходит. Можно коротко и не по порядку. Разберёмся вместе.",
+ fI:"<a href=\"/#start\" style=\"color:inherit\">Написать мне</a>",
  ctaH:"Не знаете, где застряли?", ctaP:"Пройдите бесплатную пятиминутную диагностику. Она покажет, где застрял ваш бизнес и какой раздел этой страницы вам нужен.",
  ctaA:"Пройти бесплатную диагностику", ctaB:"Как работает методика TRACE",
  foot:"© Trace · Марина Маррей · marinamurray.com · marina@marinamurray.com · Цены в фунтах стерлингов"}
@@ -395,7 +409,7 @@ function render(){
   let out="";
   out+=`<section class="sec" id="monthly">${head("",T.mH,"")}<p class="note">${T.mP}</p><div class="pk">${T.pk.map(([nm,p,h,f,li])=>`<div><div class="top"><div class="nm">${nm}</div><div class="pr">${p} <span>${T.per}</span></div><div class="hr">${h}</div></div><div class="for">${f}</div><ul>${li.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div><p class="note">${T.mNote}</p></section>`;
   out+=`<section class="sec" id="bundles">${head("",T.bH,"")}<p class="note">${T.bP}</p><div class="bund">${T.b.map(([nm,p,d])=>`<div><span class="nm">${nm}</span><span class="pr">${p}</span><p>${d}</p></div>`).join("")}</div></section>`;
-  out+=`<section class="sec" id="clarity">${head("",T.hH,"")}<div class="how">${T.h.map(([b,p])=>`<div><b>${b}</b><p>${p}</p></div>`).join("")}</div><p class="note">${T.pay}</p><div class="first"><span class="pen" style="color:#9FE1CB;font-size:26px">${T.fK}</span><div class="row1"><h3>${T.fH}</h3><span class="pr">${T.fPr}</span></div><p>${T.fP}</p><p><i>${T.fI}</i></p></div></section>`;
+  out+=`<section class="sec" id="start-here">${head("",T.hH,"")}<div class="how">${T.h.map(([b,p])=>`<div><b>${b}</b><p>${p}</p></div>`).join("")}</div><p class="note">${T.pay}</p></section>`;
   $("secs").innerHTML=out;
   for(const b of document.querySelectorAll(".lang button")) b.setAttribute("aria-pressed",b.dataset.l===L);
 }

@@ -142,6 +142,7 @@ h2{font-weight:400;font-size:clamp(1.9rem,3.4vw,2.6rem)}
 .step .ico{width:30px;height:30px;overflow:visible}
 .step .ico path,.step .ico circle{fill:none;stroke:var(--teal);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:360px){.sitenav .links a{font-size:.72rem;letter-spacing:0}}
+.chips span{display:inline-flex;align-items:center;min-height:36px;background:var(--paper);border:1px solid var(--line);padding:7px 12px;font-size:.88rem;border-radius:2px}.cta{background:#E6F1EC!important;color:#1A1A18!important}.cta h2,.cta p{color:#1A1A18!important}.cta .btn.ghost{color:#1A1A18!important;border-color:#1A1A18!important}.bund>div{background:#E6F1EC!important;color:#1A1A18!important}.bund>div *{color:#1A1A18!important;opacity:1!important}.bund .nm{color:#0F6E56!important}
 </style>
 </head>
 <body>
@@ -151,6 +152,7 @@ h2{font-weight:400;font-size:clamp(1.9rem,3.4vw,2.6rem)}
     <div class="links">
       <a href="/method" aria-current="page"><span class="en">The method</span><span class="ru">Методика</span></a>
       <a href="/diagnostic"><span class="en">Free diagnostic</span><span class="ru">Диагностика</span></a>
+      <a href="/case-studies.html"><span class="en">Work</span><span class="ru">Проекты</span></a>
       <a href="/prices"><span class="en">Services &amp; prices</span><span class="ru">Услуги и цены</span></a>
     </div>
     <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ru">RU</button></div>
@@ -186,63 +188,75 @@ h2{font-weight:400;font-size:clamp(1.9rem,3.4vw,2.6rem)}
     <p data-k="ctaP"></p>
     <div class="row">
       <a class="btn" href="/diagnostic" data-k="ctaA"></a>
-      <a class="btn ghost" href="/#contact" data-k="ctaB"></a>
+      <a class="btn ghost" href="/#start" data-k="ctaB"></a>
     </div>
   </section>
 
-  <footer data-k="foot"></footer>
+  <style>
+.wm{background:#0F6E56;color:#fff;width:100vw;margin:4rem calc(50% - 50vw) 0;padding:5rem 1.25rem}.wm-in{max-width:1020px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:2.5rem 4.5rem;align-items:center;text-align:left}
+.wm img{display:block;width:100%;height:auto;border-radius:6px}.wm h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2rem,4vw,3.5rem);line-height:1.15;color:#fff;margin:0 0 1rem;border:0;padding:0}.wm p{font-size:1.1rem;font-weight:300;line-height:1.7;color:#fff;opacity:1;margin:0 0 2rem;max-width:46ch}
+.wm a{display:inline-block;background:#fff;color:#0F6E56;text-decoration:none;font:500 .85rem 'DM Sans',sans-serif;letter-spacing:.08em;padding:1rem 2rem;border-radius:2px}.wm .wm-ig{display:block;width:max-content;max-width:100%;margin-top:1.4rem;padding:0;background:none;color:#fff;font-weight:400;font-size:1rem;letter-spacing:0;text-decoration:underline;text-underline-offset:.25em}.wm [data-w=ru]{display:none}html[lang^=ru] .wm [data-w=ru]{display:block}html[lang^=ru] .wm [data-w=en]{display:none}
+body:has(#quiz:not([hidden])) .wm,body:has(#gate:not([hidden])) .wm{display:none}body{overflow-x:clip}
+@media(max-width:760px){.wm{padding:3.5rem 1.25rem}.wm-in{grid-template-columns:minmax(0,1fr)}.wm-ph{max-width:340px}}
+</style>
+<section class="wm"><div class="wm-in"><div class="wm-ph"><img alt="Marina Murray" src="/marina-write.jpg" width="820" height="918" loading="lazy"></div>
+<div><h2><span data-w="en">Write to me</span><span data-w="ru">Напишите мне</span></h2>
+<p><span data-w="en">Tell me what's going on. A few lines in any order will do. We'll work it out together.</span><span data-w="ru">Расскажите, что происходит. Можно коротко и не по порядку. Разберёмся вместе.</span></p>
+<a href="/#write"><span data-w="en">Write a letter</span><span data-w="ru">Написать письмо</span></a>
+<a class="wm-ig" href="https://www.instagram.com/marinamurray.trace/" target="_blank" rel="noopener"><span data-w="en">or see me on Instagram →</span><span data-w="ru">или загляните в Instagram →</span></a></div></div></section>
+<footer data-k="foot"></footer>
 </div>
 
 <script>
 {
 const C = {
  en:{sub:"Marina Murray · Business &amp; Marketing", eyebrow:"The TRACE method",
-  h1:"What each step includes.",
-  lead1:"TRACE is my own method of working with small and family businesses. It quickly shows what is really holding a business back, and turns it into a clear way forward.",
-  lead2:"Here is what happens at each step, and which of my services it brings in. Your business may need only some of them. We choose together.",
+  h1:"From the knot to a clear road.",
+  lead1:"TRACE is my own method. It quickly shows what is really holding a business back, and turns it into a clear way forward.",
+  lead2:"Here is what happens at each step and what each of us does. Services come in only if you need them. We choose together.",
   gapH:"What being stuck really looks like",
   gaps:[["want ≠ say","You want premium clients. Your website says “affordable”."],["say ≠ do","You promise a personal service. Calls go to voicemail."],["do ≠ feel","The work is excellent. Getting it done feels like a struggle, for everyone, you included."],["want ≠ do","You want to grow. Every hour goes on today's orders."]],
   punch:"Customers can't always name the gap. But they feel it, and they remember the gap, not the promise.",
-  methH:"From method to services",
-  methP:"Every step has its own tools. The third one, Act, is where most of the work happens.",
+  methH:"What happens at each step",
+  methP:"The first three findings are free. After that, you decide.",
   steps:[
-   ["T","Trace","find the knot","We find where the business is stuck and why.",[["",["Free online diagnostic@/diagnostic", "Clarity Session@clarity", "Business and marketing audit@analytics", "Competitor analysis@start"]]]],
-   ["R","Reframe","see it differently","We decide what the business should want, say and do, and write it down as a plan.",[["",["90-day strategic plan@start", "Brand and business positioning@brand", "Product or service positioning@start", "Pricing strategy@start"]]]],
-   ["A","Act","make it real","The plan becomes real. Here the services come in, chosen for what your business needs.",[
+   ["T","Trace","find the knot","You write and tell me what is going on. I look for your superpower and for the place where the business is stuck. Often it is not where it hurts.",[["",["Free online diagnostic@/diagnostic", "Free consultation@/#start", "Business and marketing audit@analytics", "Competitor analysis@start"]]]],
+   ["R","Reframe","see it differently","We look at the same business from another side and choose one main direction. The rest falls into place around it.",[["",["90-day strategic plan@start", "Brand and business positioning@brand", "Product or service positioning@start", "Pricing strategy@start"]]]],
+   ["A","Act","you move, I stay close","The first move is yours, small and clear. If you need a website, copy or a visual identity, we bring in the services that fit your task.",[
      ["Brand",["Name and positioning@start", "Logo and visual identity@brand", "Brand voice and key messages@brand", "Company presentation@brand"]],
      ["Website",["New website@website", "Copy rewrite and conversion@website-fix", "Google Business Profile and local SEO@found", "Google Analytics set-up@analytics"]],
      ["Social media",["Launch and visual style@time", "Content plan@time", "50 Instagram templates@time", "Posts and Reels@monthly"]],
      ["Design and content",["New or repackaged design@brand", "New or repackaged content@time", "Email newsletters and sequences@repeat", "Online shop growth@online"]]],"big"],
-   ["C","Calibrate","measure and adjust","We look at what moved and adjust the work.",[["",["Monthly report in plain English@analytics", "Analytics review@analytics", "Detailed analytics and channel performance report@analytics", "Campaign and content adjustments@monthly", "Monthly support@monthly"]]]],
-   ["E","Evolve","move forward","The road is clear. With a full, detailed picture of how your business and its marketing perform, you are ready to scale, with my support whenever you need it.",[["",["12-month scaling plan@next", "Full picture of business and marketing performance@analytics", "New product, service or market@abroad", "My support, when you need it@monthly"]]]]],
-  prices:'These are examples. Click any of them to see the full set of services and prices for that situation on the <a href="/prices">Services and prices</a> page. My rate is £100 an hour, and you pay only for what you need.',
-  ctaH:"Where is your trace getting tangled?",
-  ctaP:"Start with the free five-minute diagnostic. It shows where your business is stuck and gives you a first move. When you're ready for the full picture, book a Clarity Session.",
-  ctaA:"Take the free diagnostic", ctaB:"Book a Clarity Session · £150",
+   ["C","Calibrate","measure and adjust","You show me what you have done. I tell you straight what is strong and what needs more work.",[["",["Monthly report in plain English@analytics", "Analytics review@analytics", "Detailed analytics and channel performance report@analytics", "Campaign and content adjustments@monthly", "Monthly support@monthly"]]]],
+   ["E","Evolve","move forward","You can see the road and you are moving by yourself again. I'm here when it's time to choose the next turn.",[["",["12-month scaling plan@next", "Full picture of business and marketing performance@analytics", "New product, service or market@abroad", "My support, when you need it@monthly"]]]]],
+  prices:'These are examples. Click any of them to see the full set of services and prices for that situation on the <a href="/prices">Services and prices</a> page.',
+  ctaH:"Where is your knot?",
+  ctaP:"Start with the free five-minute diagnostic. It shows where your business is stuck and gives you a first move. When you're ready, write to me: the analysis and the three findings are free.",
+  ctaA:"Take the free diagnostic", ctaB:"Free consultation",
   foot:"© Trace · Marina Murray · marinamurray.com · marina@marinamurray.com"},
  ru:{sub:"Марина Маррей · бизнес и маркетинг", eyebrow:"Методика TRACE",
-  h1:"Что входит в каждый шаг.",
-  lead1:"TRACE — моя авторская методика работы с малым и семейным бизнесом. Она быстро показывает, что на самом деле тормозит бизнес, и превращает это в ясный путь вперёд.",
-  lead2:"Здесь видно, что происходит на каждом шаге и какие мои услуги в него входят. Вашему бизнесу может понадобиться только часть из них. Выбираем вместе.",
+  h1:"От узла к ясной дороге.",
+  lead1:"TRACE — моя авторская методика. Она быстро показывает, что на самом деле тормозит бизнес, и превращает это в ясный путь вперёд.",
+  lead2:"Здесь видно, что происходит на каждом шаге и что делает каждый из нас. Услуги подключаются, только если они нужны. Выбираем вместе.",
   gapH:"Как на самом деле выглядит застревание",
   gaps:[["хотим ≠ говорим","Вы хотите премиальных клиентов. А сайт говорит «недорого»."],["говорим ≠ делаем","Вы обещаете личный подход. А звонки уходят на автоответчик."],["делаем ≠ чувствуем","Работа отличная. Но даётся она через силу, всем, и вам тоже."],["хотим ≠ делаем","Вы хотите расти. А каждый час уходит на сегодняшние заказы."]],
   punch:"Клиент не всегда может назвать этот разрыв. Но он его чувствует и запоминает разрыв, а не обещание.",
-  methH:"От методики к услугам",
-  methP:"У каждого шага свои инструменты. Третий шаг, Act, это место, где происходит основная работа.",
+  methH:"Что происходит на каждом шаге",
+  methP:"Первые три открытия вы получаете бесплатно. Дальше решаете сами.",
   steps:[
-   ["T","Trace","находим узел","Находим, где застрял бизнес и почему.",[["",["Бесплатная онлайн-диагностика@/diagnostic", "Clarity Session@clarity", "Аудит бизнеса и маркетинга@analytics", "Анализ конкурентов@start"]]]],
-   ["R","Reframe","смотрим иначе","Решаем, чего бизнес должен хотеть, что говорить и что делать, и записываем это в план.",[["",["Стратегический план на 90 дней@start", "Позиционирование бренда и бизнеса@brand", "Позиционирование продукта или услуги@start", "Ценовая политика@start"]]]],
-   ["A","Act","делаем","План становится реальностью. Здесь подключаются услуги, подобранные под задачи вашего бизнеса.",[
+   ["T","Trace","находим узел","Вы пишете мне, что происходит. Я ищу вашу суперсилу и место, где застрял бизнес. Часто оно не там, где болит.",[["",["Бесплатная онлайн-диагностика@/diagnostic", "Бесплатная консультация@/#start", "Аудит бизнеса и маркетинга@analytics", "Анализ конкурентов@start"]]]],
+   ["R","Reframe","смотрим иначе","Смотрим на тот же бизнес с другой стороны и выбираем одно главное направление. Остальное встаёт вокруг него.",[["",["Стратегический план на 90 дней@start", "Позиционирование бренда и бизнеса@brand", "Позиционирование продукта или услуги@start", "Ценовая политика@start"]]]],
+   ["A","Act","делаете вы, я рядом","Первый ход делаете вы, маленький и понятный. Если нужны сайт, тексты или фирменный стиль, подключаем услуги под вашу задачу.",[
      ["Бренд",["Название и позиционирование@start", "Логотип и фирменный стиль@brand", "Голос бренда и ключевые сообщения@brand", "Презентация компании@brand"]],
      ["Сайт",["Новый сайт@website", "Переписать тексты и повысить конверсию@website-fix", "Профиль в Google и локальное SEO@found", "Настройка Google Analytics@analytics"]],
      ["Соцсети",["Запуск и визуальный стиль@time", "Контент-план@time", "50 шаблонов для Instagram@time", "Посты и Reels@monthly"]],
      ["Дизайн и контент",["Новый дизайн или переупаковка@brand", "Новый контент или переупаковка@time", "Email-рассылки и цепочки писем@repeat", "Рост интернет-магазина@online"]]],"big"],
-   ["C","Calibrate","замеряем и подстраиваем","Смотрим, что сдвинулось, и подстраиваем работу.",[["",["Ежемесячный отчёт простым языком@analytics", "Разбор аналитики@analytics", "Детальная аналитика и отчёт по эффективности каналов@analytics", "Корректировка кампаний и контента@monthly", "Ежемесячное сопровождение@monthly"]]]],
-   ["E","Evolve","движемся вперёд","Путь ясен. С полной детальной картиной эффективности бизнеса и его продвижения вы готовы к масштабированию, а я рядом, если понадобится поддержка.",[["",["План масштабирования на 12 месяцев@next", "Полная картина эффективности бизнеса и продвижения@analytics", "Новый продукт, услуга или рынок@abroad", "Моя поддержка, когда она нужна@monthly"]]]]],
-  prices:'Это примеры. Нажмите на любой, чтобы увидеть все услуги и цены для этой ситуации на странице <a href="/prices">«Услуги и цены»</a>. Моя ставка £100 в час, вы платите только за то, что нужно.',
-  ctaH:"Где запутывается ваш след?",
-  ctaP:"Начните с бесплатной пятиминутной диагностики. Она покажет, где застрял ваш бизнес, и даст первый шаг. Когда будете готовы к полной картине, запишитесь на Clarity Session. Работаю на русском и английском.",
-  ctaA:"Пройти бесплатную диагностику", ctaB:"Записаться на Clarity Session · £150",
+   ["C","Calibrate","сверяем","Вы показываете, что получилось. Я говорю прямо, что сильно, а что стоит доработать.",[["",["Ежемесячный отчёт простым языком@analytics", "Разбор аналитики@analytics", "Детальная аналитика и отчёт по эффективности каналов@analytics", "Корректировка кампаний и контента@monthly", "Ежемесячное сопровождение@monthly"]]]],
+   ["E","Evolve","движемся вперёд","Дорога видна, и вы снова двигаетесь сами. Я рядом, когда нужно выбрать следующий поворот.",[["",["План масштабирования на 12 месяцев@next", "Полная картина эффективности бизнеса и продвижения@analytics", "Новый продукт, услуга или рынок@abroad", "Моя поддержка, когда она нужна@monthly"]]]]],
+  prices:'Это примеры. Нажмите на любой, чтобы увидеть все услуги и цены для этой ситуации на странице <a href="/prices">«Услуги и цены»</a>.',
+  ctaH:"Где сейчас ваш узел?",
+  ctaP:"Начните с бесплатной пятиминутной диагностики. Она покажет, где застрял ваш бизнес, и даст первый шаг. Когда будете готовы, напишите мне: разбор и три открытия бесплатны. Работаю на русском и английском.",
+  ctaA:"Пройти бесплатную диагностику", ctaB:"Бесплатная консультация",
   foot:"© Trace · Марина Маррей · marinamurray.com · marina@marinamurray.com"}
 };
 let L = "en";

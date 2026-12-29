@@ -199,6 +199,7 @@ html[lang=ru] .sitenav .en,html:not([lang=ru]) .sitenav .ru{display:none}
     <div class="links">
       <a href="/method"><span class="en">The method</span><span class="ru">Методика</span></a>
       <a href="/diagnostic" aria-current="page"><span class="en">Free diagnostic</span><span class="ru">Диагностика</span></a>
+      <a href="/case-studies.html"><span class="en">Work</span><span class="ru">Проекты</span></a>
       <a href="/prices"><span class="en">Services &amp; prices</span><span class="ru">Услуги и цены</span></a>
     </div>
     <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ru">RU</button></div>
@@ -273,7 +274,19 @@ html[lang=ru] .sitenav .en,html:not([lang=ru]) .sitenav .ru{display:none}
 
   <section id="result" hidden></section>
 
-  <footer id="foot"></footer>
+  <style>
+.wm{background:#0F6E56;color:#fff;width:100vw;margin:4rem calc(50% - 50vw) 0;padding:5rem 1.25rem}.wm-in{max-width:1020px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:2.5rem 4.5rem;align-items:center;text-align:left}
+.wm img{display:block;width:100%;height:auto;border-radius:6px}.wm h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2rem,4vw,3.5rem);line-height:1.15;color:#fff;margin:0 0 1rem;border:0;padding:0}.wm p{font-size:1.1rem;font-weight:300;line-height:1.7;color:#fff;opacity:1;margin:0 0 2rem;max-width:46ch}
+.wm a{display:inline-block;background:#fff;color:#0F6E56;text-decoration:none;font:500 .85rem 'DM Sans',sans-serif;letter-spacing:.08em;padding:1rem 2rem;border-radius:2px}.wm .wm-ig{display:block;width:max-content;max-width:100%;margin-top:1.4rem;padding:0;background:none;color:#fff;font-weight:400;font-size:1rem;letter-spacing:0;text-decoration:underline;text-underline-offset:.25em}.wm [data-w=ru]{display:none}html[lang^=ru] .wm [data-w=ru]{display:block}html[lang^=ru] .wm [data-w=en]{display:none}
+body:has(#quiz:not([hidden])) .wm,body:has(#gate:not([hidden])) .wm{display:none}body{overflow-x:clip}
+@media(max-width:760px){.wm{padding:3.5rem 1.25rem}.wm-in{grid-template-columns:minmax(0,1fr)}.wm-ph{max-width:340px}}
+</style>
+<section class="wm"><div class="wm-in"><div class="wm-ph"><img alt="Marina Murray" src="/marina-write.jpg" width="820" height="918" loading="lazy"></div>
+<div><h2><span data-w="en">Write to me</span><span data-w="ru">Напишите мне</span></h2>
+<p><span data-w="en">Tell me what's going on. A few lines in any order will do. We'll work it out together.</span><span data-w="ru">Расскажите, что происходит. Можно коротко и не по порядку. Разберёмся вместе.</span></p>
+<a href="/#write"><span data-w="en">Write a letter</span><span data-w="ru">Написать письмо</span></a>
+<a class="wm-ig" href="https://www.instagram.com/marinamurray.trace/" target="_blank" rel="noopener"><span data-w="en">or see me on Instagram →</span><span data-w="ru">или загляните в Instagram →</span></a></div></div></section>
+<footer id="foot"></footer>
 </div>
 
 <script>
@@ -540,10 +553,10 @@ const UI = {
   flowMean:"What this means", flowTight:(a,n)=>`Your tightest spot is ${a}, at ${n}%. That's where the next gain is hiding.`, flowZero:"Not one area is pulling against you. Protect that.",
   sent:e=>`A copy is on its way to ${e}.`,
   ctaH:"You've seen where it's stuck. Now let's untie it, faster.",
-  ctaP:"The plan above works on its own. A Clarity Session gets you there quicker, and further. I already have your answers, so we start from your knot, not from zero. Before we meet, I study your business. You leave with a written strategy for the one thing that matters most right now.",
-  ctaList:"In your session we'd look at:",
-  book:"Book a Clarity Session · £150", addr:"Or simply reply to the email with your result.",
-  mailSubj:n=>`Clarity Session: ${n}`, mailBody:(n,p,name)=>`Hi Marina,\n\nI've just done the diagnostic. My result: ${n}${p}. I'd like to book a Clarity Session.\n\n${name}`,
+  ctaP:"The plan above works on its own. A free consultation gets you there quicker. I already have your answers, so we start from your knot, not from zero. Write to me and you get three findings in writing: your superpower, where the knot is and your first move.",
+  ctaList:"What we could look at:",
+  book:"Free consultation", addr:"Or simply reply to the email with your result.",
+  mailSubj:n=>`Free consultation: ${n}`, mailBody:(n,p,name)=>`Hi Marina,\n\nI've just done the diagnostic. My result: ${n}${p}. I'd like to book a free consultation.\n\n${name}`,
   help:"Prefer to go straight to the work?",
   shareH:"Know a business owner who feels stuck?", shareP:"Send them this diagnostic. Five minutes might show them what a year of busy hasn't.",
   shareBtn:"Copy a message to share", again:"Take it again", shared:"Copied. Paste it into a message to a friend.", noCopy:"Copying isn't available here.",
@@ -593,15 +606,15 @@ const UI = {
   flowMean:"Что это значит", flowTight:(a,n)=>`Самое узкое место: ${a}, ${n}%. Именно там следующий рывок.`, flowZero:"Ни одна зона не тормозит бизнес. Сохраните это.",
   sent:e=>`Копия отправлена на ${e}.`,
   ctaH:"Вы увидели, где узел. Теперь развяжем его быстрее.",
-  ctaP:"План выше работает и без меня. Clarity Session поможет пройти этот путь быстрее и уйти дальше. Ваши ответы у меня уже есть, поэтому мы начнём с вашего узла, а не с нуля. Перед встречей я изучаю ваш бизнес, а после встречи у вас на руках письменная стратегия по самому важному вопросу. Работаю на русском и английском.",
-  ctaList:"На сессии разберём:",
-  book:"Записаться на Clarity Session · £150", addr:"Или просто ответьте на письмо с результатом.",
-  mailSubj:n=>`Clarity Session: ${n}`, mailBody:(n,p,name)=>`Здравствуйте, Марина!\n\nЯ прошёл(ла) диагностику. Мой результат: ${n}${p}. Хочу записаться на Clarity Session.\n\n${name}`,
+  ctaP:"План выше работает и без меня. Бесплатная консультация поможет пройти этот путь быстрее. Ваши ответы у меня уже есть, поэтому мы начнём с вашего узла, а не с нуля. Напишите мне, и вы получите три открытия письменно: ваша суперсила, где узел и какой ход первый. Работаю на русском и английском.",
+  ctaList:"Что можем разобрать:",
+  book:"Бесплатная консультация", addr:"Или просто ответьте на письмо с результатом.",
+  mailSubj:n=>`Бесплатная консультация: ${n}`, mailBody:(n,p,name)=>`Здравствуйте, Марина!\n\nЯ прошёл(ла) диагностику. Мой результат: ${n}${p}. Хочу записаться на бесплатную консультацию.\n\n${name}`,
   help:"Хотите сразу перейти к делу?",
   shareH:"Знаете собственника, у которого бизнес буксует?", shareP:"Отправьте ему эту диагностику. Пять минут могут показать то, чего не показал год суеты.",
   shareBtn:"Скопировать сообщение для друга", again:"Пройти ещё раз", shared:"Скопировано. Вставьте в сообщение другу.", noCopy:"Копирование здесь недоступно.",
   shareMsg:"Попробуй пятиминутную диагностику: показывает, где буксует бизнес. Неожиданно полезно, а в конце план на 30 дней. marinamurray.com/diagnostic",
-  foot:"Это отправная точка, а не окончательный вывод. Подробнее разобраться в ситуации мы сможем во время сессии. © Trace · marinamurray.com"}
+  foot:"Это отправная точка, а не окончательный вывод. Подробнее разобраться в ситуации поможет бесплатная консультация. © Trace · marinamurray.com"}
 };
 
 const ORDER = ["clarity","visibility","conversion","loyalty","guesswork","capacity"];
